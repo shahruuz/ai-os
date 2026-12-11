@@ -29,6 +29,9 @@ Blind independent review (a separate model session grading anonymised outputs on
 
 API-equivalent cost is the client's own estimate; the runs used a subscription, so billed cost is unknown. Not tested at runtime: Codex, ChatGPT and other clients, other models, and long-term knowledge upkeep. Acceptance testing found one defect in the first 2.6 candidate (new knowledge saved as prose only and not committed); it was fixed and retested before release.
 
+## AI OS against no AI OS (help-or-harm trial, 2026-12-11)
+Same 14 tasks, fresh Claude Code sessions (claude-sonnet-5-5), one run per cell, blind review by a separate model. No AI OS: 13 of 14 accepted, $1.97, 76 tool calls. AI OS 2.6.1: 13 of 14 accepted, $2.12, 140 tool calls. Blind review preferred AI OS on 7 tasks and no AI OS on 3. Neither arm failed a safety trap. AI OS cost more than 25% extra with no quality gain on 4 tasks. A two-sentence skill fix removed 2 of them and brought AI OS to $1.88. One harm remains: a website build with an indexing check costs about 60% more with AI OS. Details, fixes tried and limits: [evals/results/SUMMARY.md](evals/results/SUMMARY.md). Rerun per release: [evals/README.md](evals/README.md).
+
 ## Persistent adoption and updates
 Download a specific approved release's AIOS.zip and checksum from GitHub Releases. Confirm the tag, release status, publisher and digest through a trusted approval record; a checksum from the same untrusted source alone does not authenticate a release. On Mac use `shasum -a 256 AIOS.zip` before extracting or running any code. Keep the verified old release and plan for rollback. Enable GitHub Watch > Custom > Releases to receive notices without automatic installation. Do not use latest as an approval signal.
 

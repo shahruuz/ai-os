@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (not approved for release)
+- New: `evals/`, a repeatable help-or-harm trial that compares AI OS with no AI OS on 14 fixed tasks in fresh Claude Code sessions, with blind review and a harm rule. First results: `evals/results/SUMMARY.md`.
+- Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures. CORE.md is unchanged.
+- Open: on a website build with an explicit indexing check (W4), AI OS still costs about 60% more than no AI OS, with no quality gain.
+
 ## 2.6.2
 - Online settings: document the safe manual-paste step and why browser automation is not used (it needs a standing permission that reaches every signed-in site). A personal updater may open all settings pages and text files at once and record only what the owner confirms.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.1, so model behavior is unchanged.
