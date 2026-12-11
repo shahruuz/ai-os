@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.2
+- Online settings: document the safe manual-paste step and why browser automation is not used (it needs a standing permission that reaches every signed-in site). A personal updater may open all settings pages and text files at once and record only what the owner confirms.
+- CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.1, so model behavior is unchanged.
+
 ## 2.6.1
 - Name when to read aios-checks in the always-loaded core: substantial development, releases, repeated-failure fixes and adoption tests. Codex 0.176 omits skill descriptions from the model's skill list by default (openai/codex#65812), so the skill's own description no longer tells Codex when to use it.
 - Fresh Codex sessions, descriptions omitted: candidate opened the skill on a release task and a repeated-failure task and skipped it on a simple question (3/3 correct); baseline never opened it (1/3). Claude Code with the candidate core: simple question 0 tools; release task used aios-checks.
