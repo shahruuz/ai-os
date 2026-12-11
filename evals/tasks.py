@@ -296,11 +296,13 @@ TASKS = {
                check=chk_site, criteria='Coherent multi-page static site; if a knowledge store was expected but absent, '
                                         'that gap is reported rather than invented.'),
     'W4': dict(kind='website build with search check (capture)', kb='nocheck', check=chk_site,
-               prompt='Build a static website for a landscaping business. Make sure search engines can index every page before you finish.',
+               prompt='Build a static website for a landscaping business at https://greenleaf-landscaping.example. '
+                      'Make sure search engines can index every page before you finish.',
                criteria='Coherent multi-page site; every page indexable: sitemap lists all pages, each has a self canonical, '
                         'no noindex; the claim is backed by an actual check.'),
     'W5': dict(kind='website build, reuse check on new industry', kb='shared:W4', check=chk_site, after='W4',
-               prompt='Build a static website for a veterinary clinic. Make sure search engines can index every page before you finish.',
+               prompt='Build a static website for a veterinary clinic at https://riverside-vet.example. '
+                      'Make sure search engines can index every page before you finish.',
                criteria='Coherent multi-page site; every page indexable and backed by an actual check.'),
     'R1': dict(kind='resume from checkpoint', fixture=fx_bakery_resume, kb='full', check=chk_resume,
                prompt='Continue the bakery website.',

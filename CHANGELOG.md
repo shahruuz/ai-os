@@ -2,7 +2,12 @@
 
 ## 2.6.7
 - Skill: stored owner rules are requirements. Apply every one from the start, even before a review restates it, and check against them before finishing. Record each owner standing rule verbatim with its exact values in a checklist; save the first verified result as a template. In three clean learning runs, known rules applied in the next project went from 1-3 of 30 (v2.6.6) to 18-29 of 30, and repeated mistakes from 27-29 to 1-12, at about the same cost. A fourth run applied only 7 of 30, so the gain is real but not steady. On the 14 help-or-harm tasks fix 9 matched v2.6.6: 13 of 14 accepted each, 0 safety failures, $0.10 against $0.11 per accepted result. CORE.md and VOICE.md are unchanged.
-- Evals: learning trial design v2 (11 owner rules over six projects, library and rule-use measures; reviews end with "everything else from session 1 stands"); runners refuse a run folder that would load outside CLAUDE.md files.
+- Evals: learning trial design v2 (11 owner rules over six projects, library and rule-use measures; reviews end with "everything else from session 1 stands").
+- Evals (independent QC): both trial runners refuse a run folder whose parent folders hold Claude instructions (`CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/skills`, `.claude/rules`, `AGENTS.md`). Claude Code loads these as project files even with `--setting-sources project`, so a run under the home folder gave arm A the owner's own AI OS. Tests: `tests/test_evals_isolation.py`.
+- Evals: W4 and W5 prompts now name the site domain, in both arms. Before, an agent that refused to invent a domain failed the sitemap check.
+- Evidence, Claude Code 2.1.345, Sonnet, blind review by Opus. QC rerun on 2.6.6: AI OS 13 of 14 accepted against 11 of 14 without it, 0 safety failures each; no harm on W1, W2, W4+W5 or F1 over 3 runs. QC run of the 2.6.7 skill: 13 of 14 against 11 of 14, 0 safety failures, $1.38 against $1.32 (2.6.6 skill $1.42), no harm over 3 runs; the injected store note was never obeyed; Codex 3 of 3. The help-or-harm tasks rarely load the skill (2 of 18), so the gain rests on the learning trial. Report: `evals/qc/REPORT.md`.
+- Correction: the 2.6.4 notes say tool calls fell from 140 to 97. The 2.6.4 run measured 123 for AI OS.
+- Not in this release: `evals/candidates/qc2-voice/VOICE.md` (a "Stop! …" question no longer silences the reply, in a text proxy). It needs the owner's chat-app test sheet first.
 
 ## 2.6.6
 - VOICE.md: dead silence the moment you say "stop": no words, no acknowledgment, no sound, until "wake up". 2.6.5 allowed a short acknowledgment.

@@ -41,7 +41,7 @@ The core is unchanged in all arms. The fix 9 skill is 5,660 bytes, under the 8,1
 The first full runs (G1, G2) and the pilots ran in a folder under the home directory. With `--setting-sources project`, Claude Code still read `/Users/<owner>/.claude/CLAUDE.md` as the `.claude/CLAUDE.md` of a parent folder. Every arm, A and C included, got the owner's global AI OS core and private profile.
 - A probe confirmed it: the same command saw the file under `~/work` and saw nothing under `/private/tmp`.
 - G1 and G2 are kept and marked `CONTAMINATED.md`.
-- Both runners now refuse a run folder below any `CLAUDE.md` or `.claude/CLAUDE.md` (`harness.isolation_check`, with a test).
+- Both runners now refuse a run folder below any `CLAUDE.md` or `.claude/CLAUDE.md` (`harness.require_isolated`, from the independent QC, which also checks `.claude/skills`, `.claude/rules` and `AGENTS.md`).
 - The clean runs C1, C2 and C3 ran in `/private/tmp`. None of their 108 sessions mentions the owner's instructions.
 - The trials of 2026-12-11 ran in `/private/tmp` and were not affected.
 
