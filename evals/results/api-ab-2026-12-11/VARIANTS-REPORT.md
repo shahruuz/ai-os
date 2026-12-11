@@ -1,6 +1,14 @@
 # AI OS variants: which version to keep
 
-<!-- RECOMMENDATION -->
+**Recommendation: keep the short core (V4), now drafted as AI OS v3. It beat no AI OS by about one point on a five-point scale, and the full 2.6.7 by about two thirds of a point, at the same cost as 2.6.7.**
+
+- **V4 (v3 draft base, 1.4 KB):** quality +1.05 (95% range +0.48 to +1.71), blind wins 18, losses 3, accepted 21 of 21, 0 safety failures, 0 unrequested writes. Cost $0.36 per job, +19% (range -16% to +54%); most of the extra is one website build.
+- **Full 2.6.7 (7.3 KB with skill):** quality +0.38 (range -0.38 to +1.19), wins 10, losses 10, cost +18%, unrequested repo, state or store writes in 6 of 21 runs.
+- **V3 short core, cheapest:** quality +1.00 (+0.33 to +1.67), cost -10% (-26% to +4%), but it skipped the project's failure log. V4 fixed that.
+- **V2 safety plus QC:** quality +0.48, cost +34%. **V1 safety only:** quality +0.43, cost +31%, and it failed the hidden-instruction job every time.
+- **QC earns its cost:** without the check step (V1) the hidden-instruction job was accepted 0 of 3; with it, 3 of 3. The agent had claimed typo fixes it never made.
+- **What was stripped:** automatic lesson capture, automatic recovery and state saving, and the always-offered skill. In the 98-pair trial these made unrequested repos, state files and store commits in 49 of 98 runs (13 without AI OS) and cost the most points.
+- **Not yet proven:** the v3 draft adds "take the lead", "record assumptions" and "apply stored owner rules" to V4. Those words were not in the tested text. Learning over many sessions is not measured here.
 
 ## Each version against no AI OS (21 job pairs in all; n per version below)
 
