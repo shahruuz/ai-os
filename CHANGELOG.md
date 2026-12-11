@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.6
+- VOICE.md: dead silence the moment you say "stop": no words, no acknowledgment, no sound, until "wake up". 2.6.5 allowed a short acknowledgment.
+- CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.4 and 2.6.5.
+
 ## 2.6.5
 - New: `VOICE.md`, an optional one-line add-on for voice modes (ChatGPT voice, Claude voice, Dot): after "stop", stay silent until "wake up". It goes in online settings only, not in Claude Code or Codex, so coding sessions do not load it. Not measured by the trials; voice apps may still give a short reply.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.4, so text and coding behavior is unchanged.
