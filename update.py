@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Local-only AI OS updater. Review a plan before applying; no network or logging of contents."""
-import argparse, hashlib, json, os, re, stat, tempfile, zipfile
+import argparse, hashlib, json, os, re, stat, sys, tempfile, zipfile
 from pathlib import Path
+if sys.version_info < (3, 8): raise SystemExit('AI OS updater needs Python 3.8 or newer')
 
 def digest(b): return hashlib.sha256(b).hexdigest()
 def check(ok, message):
     if not ok: raise ValueError(message)
 def linked(x):
     # Root-owned system links (macOS /var, /tmp, /etc) are trusted; any other symlink is refused.
-    return x.is_symlink() and x.lstat().st_uid != 0
+    # Windows reports uid 0 for every file, so no symlink is trusted there.
+    return x.is_symlink() and (os.name == 'nt' or x.lstat().st_uid != 0)
 def read(p):
     check(not p.is_symlink() and not any(linked(x) for x in p.parents), 'Symlink path: '+str(p))
     if p.exists():
@@ -51,16 +53,20 @@ def approved(zip_path, sha):
 def outside_git(p):
     check(not any((x/'.git').exists() for x in [p,*p.parents]),'Generated plan and target files must be outside Git worktrees')
 def plan(a):
+    a.sha256=a.sha256.strip().lower()  # Windows Get-FileHash prints uppercase
     core,skill=approved(a.release,a.sha256); profile={'core':'','skill':''}
     if a.profile:
-        profile=json.loads(read(a.profile).decode()); check(set(profile)=={'core','skill'} and all(isinstance(v,str) for v in profile.values()),'Invalid profile')
+        raw=read(a.profile); check(raw is not None,'Profile not found: '+str(a.profile)); profile=json.loads(raw.decode()); check(set(profile)=={'core','skill'} and all(isinstance(v,str) for v in profile.values()),'Invalid profile')
     home=Path.home(); ch=a.claude_home or Path(os.environ.get('CLAUDE_CONFIG_DIR',home/'.claude')); co=a.codex_home or Path(os.environ.get('CODEX_HOME',home/'.codex')); ag=a.agents_home or home/'.agents'
     paths=[(ch/'CLAUDE.md',False),(co/'AGENTS.md',False),(ch/'skills/aios-checks/SKILL.md',True),(ag/'skills/aios-checks/SKILL.md',True)]
     dest=a.directory.absolute(); outside_git(dest); check(not dest.exists(),'Plan directory already exists'); check(len({p.absolute() for p,_ in paths})==4,'Duplicate destinations')
     entries=[]
     for p,is_skill in paths:
         p=p.absolute(); outside_git(p.parent); old=read(p)
-        new=render_skill(old,skill,profile['skill'],a.adopt) if is_skill else replace(old,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
+        # Windows editors may save CRLF: work on LF text, then write CRLF if every line or the AI OS block used it.
+        crlf=old is not None and b'\r\n' in old and (old.count(b'\n')==old.count(b'\r\n') or b'<!-- AIOS END -->\r\n' in old); text=old.replace(b'\r\n',b'\n') if crlf else old
+        new=render_skill(text,skill,profile['skill'],a.adopt) if is_skill else replace(text,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
+        if crlf: new=new.replace(b'\n',b'\r\n')
         entries.append({'path':str(p),'old':None if old is None else old.hex(),'new':new.hex()})
     dest.mkdir(mode=0o700,parents=True); data=json.dumps({'release_sha256':a.sha256,'files':entries},indent=2).encode(); (dest/'plan.json').write_bytes(data); os.chmod(dest/'plan.json',0o600)
     for i,e in enumerate(entries):
@@ -72,12 +78,13 @@ def write(p,b):
     read(p); p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     if b is None: p.unlink(missing_ok=True); return
     mode=stat.S_IMODE(p.stat().st_mode) if p.exists() else 0o600
-    fd,tmp=tempfile.mkstemp(dir=p.parent); os.fchmod(fd,mode)
+    fd,tmp=tempfile.mkstemp(dir=p.parent)
     try:
         with os.fdopen(fd,'wb') as f: f.write(b); f.flush(); os.fsync(f.fileno())
+        os.chmod(tmp,mode)  # os.fchmod is missing on Windows before Python 3.13
         os.replace(tmp,p)
     finally:
-        if os.path.exists(tmp): os.unlink(tmp)
+        if os.path.exists(tmp): os.chmod(tmp,0o600); os.unlink(tmp)  # Windows cannot delete a read-only file
 def apply(a):
     p=a.directory.absolute(); outside_git(p); data=read(p/'plan.json'); check(digest(data)==a.plan_sha,'Plan digest mismatch'); obj=json.loads(data); forward=a.action=='apply'; src,dst=('old','new') if forward else ('new','old'); entries=[]
     for e in obj['files']:
