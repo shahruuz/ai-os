@@ -1,10 +1,13 @@
 # Changelog
 
-## Unreleased (not approved for release)
+## 2.6.4
 - New: `evals/`, a repeatable help-or-harm trial that compares AI OS with no AI OS on 14 fixed tasks in fresh Claude Code sessions, with blind review and a harm rule. First results: `evals/results/SUMMARY.md`.
 - Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures.
 - Core: "Write files with file tools, not shell." AI OS often wrote a whole website in one oversized shell command that the client rejected, then wrote it again. This removed the website-build-with-indexing-check harm (W4), judged together with the task that reuses its saved check (W5): +19% cost against +33% before, with all sitemap checks passing. Three core phrases were shortened to stay under 1,600 bytes.
 - Evals: `grade.py` judges a capture task and the task that reuses its store as one pair.
+- New: `evals/learning/`, a learning-over-time trial: six related projects, two fresh sessions each. A store of lessons stopped a repeated mistake after one review (1 of 6 projects against 6 of 6 without a store); a store without AI OS rules did the same. AI OS cost 30-46% more there with no quality gain. Results: `evals/learning/results/SUMMARY.md`.
+- Codex: fresh isolated Codex 0.176 sessions with the 2.6.4 core opened aios-checks on a release task and a repeated-failure task and skipped it on a simple question (3/3 correct, same as 2.6.1).
+- Core is 1,594 bytes (limit 1,600).
 
 ## 2.6.3
 - README: install by hand first, no Python needed. One table shows where CORE.md and the skill go in Claude, ChatGPT, Projects, Claude Code and Codex, with steps to open hidden folders on Mac, Windows and Linux. Notes that ChatGPT Free and Go allow 1,500 characters and CORE.md is about 1,600.
