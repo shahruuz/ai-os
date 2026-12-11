@@ -30,13 +30,16 @@ Paste online settings by hand. Do not give a script or an AI agent control of a 
 `~` is your home folder. On Windows it is `C:\Users\YOUR-NAME`. Folders whose names start with a dot are hidden.
 
 1. Close Claude Code and Codex.
-2. Open the folder `~/.claude` (Codex: `~/.codex`). Create it if it does not exist.
+2. Make sure the folders exist. Finder cannot create a folder whose name starts with a dot, so use a terminal once:
+   - Mac and Linux: `mkdir -p ~/.claude/skills ~/.codex ~/.agents/skills`
+   - Windows PowerShell: `mkdir -Force $HOME\.claude\skills, $HOME\.codex, $HOME\.agents\skills`
+3. Open the folder `~/.claude` (Codex: `~/.codex`).
    - Mac: in Finder, choose Go > Go to Folder, type `~/.claude` and press Return. Press Cmd+Shift+. to show hidden files.
    - Windows: in the File Explorer address bar, type `%USERPROFILE%\.claude` and press Enter.
    - Linux: in a terminal, `cd ~/.claude`; in a file manager, press Ctrl+H to show hidden files.
-3. Open `CLAUDE.md` (Codex: `AGENTS.md`) in a plain-text editor, or create it. In Mac TextEdit, choose Format > Make Plain Text. Paste CORE.md at the end. Keep your own rules. Save.
-4. Copy the `skills/aios-checks` folder from the ZIP into `~/.claude/skills/` (Codex: `~/.agents/skills/`). The result must be `skills/aios-checks/SKILL.md`.
-5. Start a new session. In Claude Code, `/memory` lists the instruction files it loaded.
+4. Open `CLAUDE.md` (Codex: `AGENTS.md`) in a plain-text editor, or create it. In Mac TextEdit, choose Format > Make Plain Text. Paste CORE.md at the end. Keep your own rules. Save.
+5. Copy the `skills/aios-checks` folder from the ZIP into `~/.claude/skills/` (Codex: `~/.agents/skills/`). The result must be `skills/aios-checks/SKILL.md`.
+6. Start a new session. In Claude Code, `/memory` lists the instruction files it loaded.
 
 If `CLAUDE_CONFIG_DIR` or `CODEX_HOME` is set, use that folder instead. Codex also reads `AGENTS.override.md`, which takes precedence. To update, replace the old AI OS text and skill folder with the new ones. To remove, delete them.
 
@@ -77,10 +80,10 @@ It does not change online apps. It writes all four files (Claude Code and Codex)
 
 1. Download `AIOS.zip` from a specific release and compare its SHA-256 with the digest in the release notes. Mac: `shasum -a 256 AIOS.zip`. Linux: `sha256sum AIOS.zip`. Windows PowerShell: `Get-FileHash AIOS.zip -Algorithm SHA256`. A match proves the download is intact; it does not prove who published it. For stronger assurance, confirm the tag, publisher and digest through a trusted approval record. Do not use "latest" as an approval signal. Keep the old release for rollback.
 2. Unzip to a temporary folder that is not inside a Git repository. Close Claude Code, Codex and other writers.
-3. Make a plan. Use a new plan folder outside all Git repositories. Omit `--profile` for the public edition.
+3. Make a plan. Use a new plan folder outside all Git repositories. To merge your own private preferences, add `--profile /path/to/profile.json` (see Details).
 
 ```sh
-python3 update.py plan AIOS.zip --sha256 APPROVED_SHA256 --profile /private/path/profile.json --directory "$HOME/.aios/plan-VERSION"
+python3 update.py plan AIOS.zip --sha256 APPROVED_SHA256 --directory "$HOME/.aios/plan-VERSION"
 ```
 
 Windows PowerShell:
@@ -106,12 +109,13 @@ python3 update.py rollback "$HOME/.aios/plan-VERSION" --plan-sha PLAN_SHA256
 
 | Message | What to do |
 |---|---|
-| Release digest mismatch | Download again, and check that you copied the right digest. |
-| Existing unmarked skill; review migration with --adopt | An `aios-checks` skill is already there. Save any custom rules, then plan again with `--adopt`. |
+| Release digest mismatch | Download again, and check that you copied the right digest. Upper or lower case does not matter. |
+| Existing unmarked skill; review migration with --adopt | An `aios-checks` skill is already there, for example from a hand install. Delete the hand-copied `aios-checks` folders and the pasted CORE.md text, then plan again. Use `--adopt` only if CLAUDE.md and AGENTS.md hold nothing but old AI OS text: it replaces those whole files. |
 | Managed block edited locally; reconcile first | You edited the AI OS block. Move your changes outside the block or into a profile. |
 | Symlink path | The file or a parent folder is a symlink (for example from a dotfiles manager). Install by hand. |
 | ...must be outside Git worktrees | Your home or plan folder is in a Git repository. Use another plan folder, or install by hand. |
 | Plan directory already exists | Use a new plan folder name. |
+| Profile not found | Check the `--profile` path, or leave `--profile` out. |
 | Local changes or unexpected state | A file changed after the plan. Make a new plan. |
 
 Details:

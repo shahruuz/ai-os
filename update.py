@@ -53,17 +53,18 @@ def approved(zip_path, sha):
 def outside_git(p):
     check(not any((x/'.git').exists() for x in [p,*p.parents]),'Generated plan and target files must be outside Git worktrees')
 def plan(a):
+    a.sha256=a.sha256.strip().lower()  # Windows Get-FileHash prints uppercase
     core,skill=approved(a.release,a.sha256); profile={'core':'','skill':''}
     if a.profile:
-        profile=json.loads(read(a.profile).decode()); check(set(profile)=={'core','skill'} and all(isinstance(v,str) for v in profile.values()),'Invalid profile')
+        raw=read(a.profile); check(raw is not None,'Profile not found: '+str(a.profile)); profile=json.loads(raw.decode()); check(set(profile)=={'core','skill'} and all(isinstance(v,str) for v in profile.values()),'Invalid profile')
     home=Path.home(); ch=a.claude_home or Path(os.environ.get('CLAUDE_CONFIG_DIR',home/'.claude')); co=a.codex_home or Path(os.environ.get('CODEX_HOME',home/'.codex')); ag=a.agents_home or home/'.agents'
     paths=[(ch/'CLAUDE.md',False),(co/'AGENTS.md',False),(ch/'skills/aios-checks/SKILL.md',True),(ag/'skills/aios-checks/SKILL.md',True)]
     dest=a.directory.absolute(); outside_git(dest); check(not dest.exists(),'Plan directory already exists'); check(len({p.absolute() for p,_ in paths})==4,'Duplicate destinations')
     entries=[]
     for p,is_skill in paths:
         p=p.absolute(); outside_git(p.parent); old=read(p)
-        # Windows editors may save CRLF: work on LF text, then keep the file's own line endings.
-        crlf=old is not None and b'\r\n' in old; text=old.replace(b'\r\n',b'\n') if crlf else old
+        # Windows editors may save CRLF: work on LF text, then keep CRLF if every line used it.
+        crlf=old is not None and b'\r\n' in old and old.count(b'\n')==old.count(b'\r\n'); text=old.replace(b'\r\n',b'\n') if crlf else old
         new=render_skill(text,skill,profile['skill'],a.adopt) if is_skill else replace(text,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
         if crlf: new=new.replace(b'\n',b'\r\n')
         entries.append({'path':str(p),'old':None if old is None else old.hex(),'new':new.hex()})
@@ -83,7 +84,7 @@ def write(p,b):
         os.chmod(tmp,mode)  # os.fchmod is missing on Windows before Python 3.13
         os.replace(tmp,p)
     finally:
-        if os.path.exists(tmp): os.unlink(tmp)
+        if os.path.exists(tmp): os.chmod(tmp,0o600); os.unlink(tmp)  # Windows cannot delete a read-only file
 def apply(a):
     p=a.directory.absolute(); outside_git(p); data=read(p/'plan.json'); check(digest(data)==a.plan_sha,'Plan digest mismatch'); obj=json.loads(data); forward=a.action=='apply'; src,dst=('old','new') if forward else ('new','old'); entries=[]
     for e in obj['files']:

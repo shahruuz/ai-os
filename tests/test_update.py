@@ -51,4 +51,11 @@ class Tests(unittest.TestCase):
         b=f.read_bytes(); self.assertNotIn(b'\n',b.replace(b'\r\n',b'')); f.write_bytes(b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')+b'Local addition\r\n')
         self.prof.write_text(json.dumps({'core':'New preference','skill':''})); p=self.p/'next'; self.makeplan(where=p); self.runcli('apply',p,'--plan-sha',self.ph(p))
         b=f.read_bytes(); self.assertIn(b'Local addition\r\n',b); self.assertIn(b'New preference',b); self.assertNotIn(self.canary.encode(),b); self.assertNotIn(b'\n',b.replace(b'\r\n',b''))
+    def test_uppercase_digest(self):
+        # Windows Get-FileHash prints the digest in uppercase.
+        self.runcli('plan',self.z,'--sha256',self.sha.upper(),'--directory',self.plan,'--claude-home',self.c,'--codex-home',self.d,'--agents-home',self.a)
+    def test_missing_profile(self):
+        q=self.runcli('plan',self.z,'--sha256',self.sha,'--profile',self.p/'nope.json','--directory',self.plan,'--claude-home',self.c,'--codex-home',self.d,'--agents-home',self.a,ok=False); self.assertIn('Profile not found',q.stderr); self.assertNotIn('Traceback',q.stderr)
+    def test_mixed_line_endings_kept(self):
+        f=self.c/'CLAUDE.md'; f.write_bytes(b'Rule one\r\nRule two\n'); self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph()); self.assertTrue(f.read_bytes().startswith(b'Rule one\r\nRule two\n'))
 if __name__=='__main__': unittest.main()
