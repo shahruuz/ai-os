@@ -22,7 +22,8 @@ Menu names change between app versions. If a menu is not there, search the app's
 2. Paste it into the place in the table. Keep any text you already had there. Save.
 3. ChatGPT Free and Go plans allow 1,500 characters; CORE.md is about 1,600. On those plans, use a Project's instructions or shorten your other text.
 4. Optional skill in Claude: turn on code execution (Settings > Capabilities). Compress the `aios-checks` folder into a ZIP, with the folder at the top of the ZIP (Mac: right-click the folder > Compress; Windows: right-click > Send to > Compressed (zipped) folder). Upload it under Customize > Skills > + > Upload a skill.
-5. Start a new chat and check that the instructions apply. Do not mark an app updated until a fresh chat shows the new text.
+5. Optional voice add-on: if you use voice mode (ChatGPT voice, Claude voice, Dot), paste the one line in `VOICE.md` under CORE.md. After you say "stop", the assistant stays silent until you say "wake up". It is not needed in Claude Code or Codex. Voice apps are built to answer every turn, so some may still give a short reply; use the app's mute button when you need certain silence.
+6. Start a new chat and check that the instructions apply. Do not mark an app updated until a fresh chat shows the new text.
 
 Paste online settings by hand. Do not give a script or an AI agent control of a signed-in browser to do it: browser automation (Apple Events JavaScript, remote debugging, extensions or accessibility control) needs a standing permission that reaches every signed-in site, not only the settings pages. A personal updater may open the settings pages and the prepared text files at once and record only what the owner confirms after pasting.
 
