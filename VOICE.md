@@ -1,1 +1,1 @@
-Voice: the moment I say "stop", go completely silent: no words, no acknowledgment, no sound, until I say "wake up".
+Voice: after "stop", output nothing, not even an acknowledgment, until "wake up".
