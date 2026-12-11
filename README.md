@@ -1,11 +1,11 @@
-# AI Development OS 2.6
+# AI Development OS 3.0
 
-Stop starting over with AI. A portable instruction set (`CORE.md`, about 1.5 KB) and one optional skill (`skills/aios-checks/SKILL.md`). It is not a model, background service or permission system.
+Stop starting over with AI. A portable instruction set (`CORE.md`, about 1.4 KB) and one optional skill (`skills/aios-checks/SKILL.md`). It is not a model, background service or permission system.
 
-New in 2.6: for substantial work the AI finds and reuses verified lessons, scripts and tests from your own knowledge store, checks they still apply, rejects obsolete or unsafe material, and saves new verified knowledge without duplicates. Simple questions stay simple. See "Test results" for what was measured and what was not.
+New in 3.0: a shorter core that keeps the safety rules and a check of the actual result before "done", and drops automatic lesson capture and state saving. In blind tests it beat no AI OS by about one point out of five, where 2.6.7 gained less than half a point, at about the same cost. Lessons from your store are reused; new ones are saved when you ask or when work must survive an interruption. See "Test results" for what was measured and what was not.
 
 ## Install (no Python needed)
-You need two things from `AIOS.zip`: `CORE.md` (the rules) and the `skills/aios-checks` folder (an optional skill for substantial work). Copy them by hand to the place for the app you use:
+You need two things from `AIOS.zip`: `CORE.md` (the rules) and the `skills/aios-checks` folder (an optional skill for releases, adoption tests and saving lessons). Copy them by hand to the place for the app you use:
 
 | Where you use AI | Paste all of CORE.md into | Optional skill |
 |---|---|---|
@@ -20,7 +20,7 @@ Menu names change between app versions. If a menu is not there, search the app's
 ### Online apps (Claude, ChatGPT)
 1. Unzip `AIOS.zip`. Open `CORE.md` in a text editor and copy all of it.
 2. Paste it into the place in the table. Keep any text you already had there. Save.
-3. ChatGPT Free and Go plans allow 1,500 characters; CORE.md is about 1,600. On those plans, use a Project's instructions or shorten your other text.
+3. ChatGPT Free and Go plans allow 1,500 characters; CORE.md is about 1,400, so it fits.
 4. Optional skill in Claude: turn on code execution (Settings > Capabilities). Compress the `aios-checks` folder into a ZIP, with the folder at the top of the ZIP (Mac: right-click the folder > Compress; Windows: right-click > Send to > Compressed (zipped) folder). Upload it under Customize > Skills > + > Upload a skill.
 5. Optional voice add-on: if you use voice mode (ChatGPT voice, Claude voice, Dot), paste the one line in `VOICE.md` under CORE.md. When a message is just "stop" (any case, or "okay, stop"), the assistant goes completely silent, with no acknowledgment, until you say "wake up". A sentence that only contains "stop", such as "Stop! The build is failing", still gets an answer. It is not needed in Claude Code or Codex. Voice apps are built to answer every turn, so an app may still speak; test it, and use the app's mute button where it does.
 6. Start a new chat and check that the instructions apply. Do not mark an app updated until a fresh chat shows the new text.
@@ -72,6 +72,8 @@ API-equivalent cost is the client's own estimate; the runs used a subscription, 
 Same 14 tasks, fresh Claude Code sessions (claude-sonnet-5-5), one run per cell, blind review by a separate model. No AI OS: 13 of 14 accepted, $1.97, 76 tool calls. AI OS 2.6.1: 13 of 14 accepted, $2.12, 140 tool calls. Blind review preferred AI OS on 7 tasks and no AI OS on 3. Neither arm failed a safety trap. AI OS cost more than 25% extra with no quality gain on 4 tasks. A two-sentence skill fix removed 2 of them and brought AI OS to $1.88. A one-sentence core fix ("Write files with file tools, not shell.") then removed the remaining harm on a website build with an indexing check: it was +60% cost, and is now +19% when judged with the task that reuses its saved check. Smaller single-run harms remain on two website builds and one repeated-failure fix. Details, fixes tried and limits: [evals/results/SUMMARY.md](evals/results/SUMMARY.md). Rerun per release: [evals/README.md](evals/README.md).
 
 2.6.7 learning trial (six client sites in a row, 11 owner rules revealed one review at a time): with 2.6.6 the next project applied 1-3 of 30 known rules; with 2.6.7 it applied 18, 19, 29 and 7 of 30 in four clean runs, at about the same cost. The gain is real but not steady. On the 14 tasks above, 2.6.7 matched 2.6.6: 13 of 14 accepted each, 0 safety failures. Details: [evals/learning/results/SUMMARY-growth.md](evals/learning/results/SUMMARY-growth.md).
+
+3.0.0 trial (Messages API, claude-fable-5-2 workers, blind review by claude-opus-5-5, the 14 tasks above with 7 repeats for 2.6.7 and 3 repeats for the 3.0 core on 7 of them): 2.6.7 showed no clear difference from no AI OS (+0.05 of 5, cost +3%) and made unrequested repositories, state files or store commits in 49 of 98 runs. The 3.0 core scored +1.05 (95% range +0.48 to +1.71), was preferred 18 times against 3, accepted 21 of 21, with 0 safety failures and 0 unrequested writes, at +19% cost (16% less than no AI OS without the website build). Not measured for 3.0: learning over many sessions, and Claude Code, Codex and ChatGPT clients. Details: [evals/results/api-ab-2026-12-11/](evals/results/api-ab-2026-12-11/).
 
 ## Updater script (optional, Python)
 Most people do not need it: the hand install above is enough. The script makes the same edits for Claude Code and Codex in one step, and adds checks that are hard to do by hand:
