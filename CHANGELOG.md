@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.3
+- README: install by hand first, no Python needed. One table shows where CORE.md and the skill go in Claude, ChatGPT, Projects, Claude Code and Codex, with steps to open hidden folders on Mac, Windows and Linux. Notes that ChatGPT Free and Go allow 1,500 characters and CORE.md is about 1,600.
+- README: the updater is now optional and says why to use it. Adds Windows (`py`, `Get-FileHash`) and Linux (`sha256sum`) commands and a table of updater messages.
+- Fixed: on Windows with Python 3.12 or older, `update.py apply` crashed (no `os.fchmod`) and left a temp file in `~/.claude`. It now uses `os.chmod`, and a failed write leaves no temp file.
+- Fixed: on Windows every file reports user id 0, so the updater trusted any symlink. It now trusts no symlink on Windows.
+- The updater stops with a clear message on Python older than 3.8.
+- CI also runs the tests on Windows (Python 3.9, 3.12, 3.13), macOS and Linux (Python 3.9). Two new regression tests.
+- CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.2, so model behavior is unchanged.
+
 ## 2.6.2
 - Online settings: document the safe manual-paste step and why browser automation is not used (it needs a standing permission that reaches every signed-in site). A personal updater may open all settings pages and text files at once and record only what the owner confirms.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.1, so model behavior is unchanged.

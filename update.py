@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Local-only AI OS updater. Review a plan before applying; no network or logging of contents."""
-import argparse, hashlib, json, os, re, stat, tempfile, zipfile
+import argparse, hashlib, json, os, re, stat, sys, tempfile, zipfile
 from pathlib import Path
+if sys.version_info < (3, 8): raise SystemExit('AI OS updater needs Python 3.8 or newer')
 
 def digest(b): return hashlib.sha256(b).hexdigest()
 def check(ok, message):
     if not ok: raise ValueError(message)
 def linked(x):
     # Root-owned system links (macOS /var, /tmp, /etc) are trusted; any other symlink is refused.
-    return x.is_symlink() and x.lstat().st_uid != 0
+    # Windows reports uid 0 for every file, so no symlink is trusted there.
+    return x.is_symlink() and (os.name == 'nt' or x.lstat().st_uid != 0)
 def read(p):
     check(not p.is_symlink() and not any(linked(x) for x in p.parents), 'Symlink path: '+str(p))
     if p.exists():
@@ -72,9 +74,10 @@ def write(p,b):
     read(p); p.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     if b is None: p.unlink(missing_ok=True); return
     mode=stat.S_IMODE(p.stat().st_mode) if p.exists() else 0o600
-    fd,tmp=tempfile.mkstemp(dir=p.parent); os.fchmod(fd,mode)
+    fd,tmp=tempfile.mkstemp(dir=p.parent)
     try:
         with os.fdopen(fd,'wb') as f: f.write(b); f.flush(); os.fsync(f.fileno())
+        os.chmod(tmp,mode)  # os.fchmod is missing on Windows before Python 3.13
         os.replace(tmp,p)
     finally:
         if os.path.exists(tmp): os.unlink(tmp)

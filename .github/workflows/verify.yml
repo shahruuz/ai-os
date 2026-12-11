@@ -15,3 +15,23 @@ jobs:
         with:
           name: verified-public-candidate
           path: ${{ runner.temp }}/aios-release/
+  # Not a required check: the protected-branch rule requires the "verify" job above.
+  portability:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, python: '3.9'}
+          - {os: windows-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.13'}
+          - {os: macos-latest, python: '3.12'}
+          - {os: ubuntu-latest, python: '3.9'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v

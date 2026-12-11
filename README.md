@@ -4,8 +4,43 @@ Stop starting over with AI. A portable instruction set (`CORE.md`, about 1.5 KB)
 
 New in 2.6: for substantial work the AI finds and reuses verified lessons, scripts and tests from your own knowledge store, checks they still apply, rejects obsolete or unsafe material, and saves new verified knowledge without duplicates. Simple questions stay simple. See "Test results" for what was measured and what was not.
 
-## Try now
-Paste the contents of CORE.md into an authorized chat. For substantial work, make skills/aios-checks/SKILL.md available in a supported skill or project environment. Without skill support, CORE.md still requires discovery and capture. Use your existing project record. Try one ordinary question and one substantial task, then recover from a saved checkpoint in a fresh session.
+## Install (no Python needed)
+You need two things from `AIOS.zip`: `CORE.md` (the rules) and the `skills/aios-checks` folder (an optional skill for substantial work). Copy them by hand to the place for the app you use:
+
+| Where you use AI | Paste all of CORE.md into | Optional skill |
+|---|---|---|
+| Claude (claude.ai, desktop, mobile) | Settings > Your Claude > Instructions | Upload the skill (step 4 below) |
+| ChatGPT | Settings > Personalization > Custom instructions | Attach `SKILL.md` to a chat or Project when you need it |
+| A Claude or ChatGPT Project | The project's instructions | Add `SKILL.md` to the project files |
+| Claude Code | the file `~/.claude/CLAUDE.md` | the folder `~/.claude/skills/aios-checks/` |
+| Codex | the file `~/.codex/AGENTS.md` | the folder `~/.agents/skills/aios-checks/` |
+
+Menu names change between app versions. If a menu is not there, search the app's help for "custom instructions" or "personal preferences".
+
+### Online apps (Claude, ChatGPT)
+1. Unzip `AIOS.zip`. Open `CORE.md` in a text editor and copy all of it.
+2. Paste it into the place in the table. Keep any text you already had there. Save.
+3. ChatGPT Free and Go plans allow 1,500 characters; CORE.md is about 1,600. On those plans, use a Project's instructions or shorten your other text.
+4. Optional skill in Claude: turn on code execution (Settings > Capabilities). Compress the `aios-checks` folder into a ZIP, with the folder at the top of the ZIP (Mac: right-click the folder > Compress; Windows: right-click > Send to > Compressed (zipped) folder). Upload it under Customize > Skills > + > Upload a skill.
+5. Start a new chat and check that the instructions apply. Do not mark an app updated until a fresh chat shows the new text.
+
+Paste online settings by hand. Do not give a script or an AI agent control of a signed-in browser to do it: browser automation (Apple Events JavaScript, remote debugging, extensions or accessibility control) needs a standing permission that reaches every signed-in site, not only the settings pages. A personal updater may open the settings pages and the prepared text files at once and record only what the owner confirms after pasting.
+
+### Claude Code and Codex on your computer
+`~` is your home folder. On Windows it is `C:\Users\YOUR-NAME`. Folders whose names start with a dot are hidden.
+
+1. Close Claude Code and Codex.
+2. Open the folder `~/.claude` (Codex: `~/.codex`). Create it if it does not exist.
+   - Mac: in Finder, choose Go > Go to Folder, type `~/.claude` and press Return. Press Cmd+Shift+. to show hidden files.
+   - Windows: in the File Explorer address bar, type `%USERPROFILE%\.claude` and press Enter.
+   - Linux: in a terminal, `cd ~/.claude`; in a file manager, press Ctrl+H to show hidden files.
+3. Open `CLAUDE.md` (Codex: `AGENTS.md`) in a plain-text editor, or create it. In Mac TextEdit, choose Format > Make Plain Text. Paste CORE.md at the end. Keep your own rules. Save.
+4. Copy the `skills/aios-checks` folder from the ZIP into `~/.claude/skills/` (Codex: `~/.agents/skills/`). The result must be `skills/aios-checks/SKILL.md`.
+5. Start a new session. In Claude Code, `/memory` lists the instruction files it loaded.
+
+If `CLAUDE_CONFIG_DIR` or `CODEX_HOME` is set, use that folder instead. Codex also reads `AGENTS.override.md`, which takes precedence. To update, replace the old AI OS text and skill folder with the new ones. To remove, delete them.
+
+Try one ordinary question and one substantial task, then recover from a saved checkpoint in a fresh session. Without skill support, CORE.md still asks for discovery and capture.
 
 ## Test results (2.6.0)
 Fresh Claude Code sessions (Claude Code 2.1.332, model claude-sonnet-5-5), 2026-12-10. Baseline = 2.5 core and skill; candidate = 2.6. Same prompts, tools, permissions and synthetic knowledge store. Global user instructions were excluded. One run per cell: treat the numbers as a small sample, not a benchmark.
@@ -29,42 +64,67 @@ Blind independent review (a separate model session grading anonymised outputs on
 
 API-equivalent cost is the client's own estimate; the runs used a subscription, so billed cost is unknown. Not tested at runtime: Codex, ChatGPT and other clients, other models, and long-term knowledge upkeep. Acceptance testing found one defect in the first 2.6 candidate (new knowledge saved as prose only and not committed); it was fixed and retested before release.
 
-## Persistent adoption and updates
-Download a specific approved release's AIOS.zip and checksum from GitHub Releases. Confirm the tag, release status, publisher and digest through a trusted approval record; a checksum from the same untrusted source alone does not authenticate a release. On Mac use `shasum -a 256 AIOS.zip` before extracting or running any code. Keep the verified old release and plan for rollback. Enable GitHub Watch > Custom > Releases to receive notices without automatic installation. Do not use latest as an approval signal.
+## Updater script (optional, Python)
+Most people do not need it: the hand install above is enough. The script makes the same edits for Claude Code and Codex in one step, and adds checks that are hard to do by hand:
+- It checks the ZIP's SHA-256 before it reads the ZIP.
+- It writes a plan with every old and new file, and changes nothing until you apply that exact plan.
+- It keeps your own text outside its marked block and refuses to overwrite a block you edited.
+- `rollback` restores the exact earlier files.
 
-### Local CLI (Python 3, standard library only)
-Rollback: keep the plan directory; `update.py rollback` restores the exact earlier files.
-Close active clients and other writers. Check actual paths and precedence before planning, including managed policy, project instructions and overrides such as CLAUDE_CONFIG_DIR and CODEX_HOME. Defaults:
-- Claude Code: `~/.claude/CLAUDE.md`, `~/.claude/skills/aios-checks/SKILL.md`.
-- Codex: `~/.codex/AGENTS.md`, `~/.agents/skills/aios-checks/SKILL.md`. Check AGENTS.override.md, skill discovery and any different home paths.
-- Optional private profile: JSON with `core` and `skill` string fields. Keep it in a separate private repository or local folder. Never give public CI access to it. Place only always-needed preferences in core; place task-specific preferences in skill. Do not add credentials or confidential records to either.
+It does not change online apps. It writes all four files (Claude Code and Codex), even if you use only one app. If you installed by hand, remove the hand-pasted text and skill folder first, or the core is added twice and the skill blocks the plan.
 
-After verifying the ZIP, extract to a temporary non-Git directory. Run its verified updater. Use an unused private plan directory outside all Git worktrees. Substitute the approved digest and private profile path; omit `--profile` for the public edition.
+**Python 3.8 or newer, standard library only.** Mac: use `python3`; the first run may offer to install Apple's Command Line Tools. Windows: install Python from python.org and use `py` instead of `python3`. Linux: use `python3`.
 
-```sh
-python3 update.py plan AIOS.zip --sha256 APPROVED_SHA256 --profile /private/path/profile.json --directory "$HOME/.aios/plan-2.6.0"
-```
-
-Review numbered old/new files and preserve any needed local rules. Existing unmarked core instructions are retained by default; existing unmarked skills block. For a reviewed migration from an old AI OS, `--adopt` replaces the four legacy files, so first move any needed custom rules to the private profile or merge manually. Do not use `--adopt` blindly. The plan stores full backups and generated files locally. It must never be committed, emailed or uploaded. For existing managed files, the updater refuses modified blocks; reconcile changes manually. Updated skill metadata may require manual review. Specify `--claude-home`, `--codex-home`, `--agents-home` if actual paths differ. This updater is deliberately not a scheduler or synchronization service.
+1. Download `AIOS.zip` from a specific release and compare its SHA-256 with the digest in the release notes. Mac: `shasum -a 256 AIOS.zip`. Linux: `sha256sum AIOS.zip`. Windows PowerShell: `Get-FileHash AIOS.zip -Algorithm SHA256`. A match proves the download is intact; it does not prove who published it. For stronger assurance, confirm the tag, publisher and digest through a trusted approval record. Do not use "latest" as an approval signal. Keep the old release for rollback.
+2. Unzip to a temporary folder that is not inside a Git repository. Close Claude Code, Codex and other writers.
+3. Make a plan. Use a new plan folder outside all Git repositories. Omit `--profile` for the public edition.
 
 ```sh
-python3 update.py apply "$HOME/.aios/plan-2.6.0" --plan-sha REVIEWED_PLAN_SHA256
+python3 update.py plan AIOS.zip --sha256 APPROVED_SHA256 --profile /private/path/profile.json --directory "$HOME/.aios/plan-VERSION"
 ```
 
-The command refuses changed inputs and checks every saved file. It cannot guarantee atomic multi-file writes or protect against non-cooperating writers; keep clients closed. Restart apps and verify effective instructions, skill discovery and a representative task. File read-back alone is insufficient. To restore the exact prior contents (only if no later edits):
+Windows PowerShell:
+
+```powershell
+py update.py plan AIOS.zip --sha256 APPROVED_SHA256 --directory "$HOME\.aios\plan-VERSION"
+```
+
+4. Review the numbered old/new files in the plan folder. The plan holds full backups. Never commit, email or upload it.
+5. Apply the plan with the Plan SHA256 that step 3 printed (Windows: `py` instead of `python3`):
 
 ```sh
-python3 update.py rollback "$HOME/.aios/plan-2.6.0" --plan-sha REVIEWED_PLAN_SHA256
+python3 update.py apply "$HOME/.aios/plan-VERSION" --plan-sha PLAN_SHA256
 ```
 
-Manual fallback: back up the four target files, merge public core with private core preferences and public skill with private skill preferences (preserve YAML front matter). Preserve unrelated settings and project rules. Save, compare, restart and test. Restore backups if needed.
+6. Restart the apps. Check the effective instructions, skill discovery and one representative task; file read-back alone is not enough.
 
-## Online platforms
-ChatGPT and Claude online: manually merge the approved core and personal preferences into supported custom/profile/project instructions, respecting actual field limits. Use the skill as a task attachment or supported native skill. Work and Codex Cloud: provide authorized project files and instructions in that environment; local config is not automatically synchronized. Do not mark a platform updated until saved content and a fresh session have been checked. GitHub is optional project storage, not an execution engine. Configure only authorized knowledge sources. Verify access and actual skill discovery in a fresh session. Do not promise automatic discovery or saving on clients that cannot access those resources.
+To restore the exact earlier files (only if nothing changed them since):
 
-Paste online settings by hand. Do not give a script or an AI agent control of a signed-in browser to do it: browser automation (Apple Events JavaScript, remote debugging, extensions or accessibility control) needs a standing permission that reaches every signed-in site, not only the settings pages. A personal updater may open the settings pages and the prepared text files at once and record only what the owner confirms after pasting.
+```sh
+python3 update.py rollback "$HOME/.aios/plan-VERSION" --plan-sha PLAN_SHA256
+```
+
+| Message | What to do |
+|---|---|
+| Release digest mismatch | Download again, and check that you copied the right digest. |
+| Existing unmarked skill; review migration with --adopt | An `aios-checks` skill is already there. Save any custom rules, then plan again with `--adopt`. |
+| Managed block edited locally; reconcile first | You edited the AI OS block. Move your changes outside the block or into a profile. |
+| Symlink path | The file or a parent folder is a symlink (for example from a dotfiles manager). Install by hand. |
+| ...must be outside Git worktrees | Your home or plan folder is in a Git repository. Use another plan folder, or install by hand. |
+| Plan directory already exists | Use a new plan folder name. |
+| Local changes or unexpected state | A file changed after the plan. Make a new plan. |
+
+Details:
+- Default paths are the ones in the install table. Use `--claude-home`, `--codex-home` and `--agents-home` if yours differ. Check managed policy, project instructions and overrides such as `CLAUDE_CONFIG_DIR`, `CODEX_HOME` and `AGENTS.override.md`.
+- Optional private profile: JSON with `core` and `skill` string fields. Keep it in a separate private repository or local folder; never give public CI access to it. Put always-needed preferences in core and task-specific ones in skill. Do not add credentials or confidential records.
+- Existing unmarked core instructions are kept. `--adopt` replaces the four legacy files of an old AI OS, so first move any needed custom rules to the private profile. Do not use `--adopt` blindly. Updated skill metadata may need manual review.
+- The script cannot make multi-file writes atomic or stop other writers; keep apps closed. It is not a scheduler or sync service.
+- Enable GitHub Watch > Custom > Releases to get notices without automatic installation.
 
 Official references: [Claude Code memory](https://code.claude.com/docs/en/memory), [Claude skills](https://code.claude.com/docs/en/skills), [Codex instructions](https://developers.openai.com/codex/guides/agents-md), [Codex skills](https://developers.openai.com/codex/skills), [ChatGPT custom instructions](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), [Claude personalization](https://support.anthropic.com/en/articles/10185728-understanding-claude-s-personalization-features).
+
+## Other environments
+Work and Codex Cloud: provide authorized project files and instructions in that environment; local config is not synchronized. GitHub is optional project storage, not an execution engine. Configure only authorized knowledge sources. Verify access and actual skill discovery in a fresh session. Do not promise automatic discovery or saving on clients that cannot reach those resources.
 
 ## Apply to an existing project
 Paste: Recover the existing project record, rules, Git state and available evidence. Preserve working features and local changes. Establish acceptance criteria. Reuse existing documentation and proven procedures. Create a reusable skill only for a recurring, verified workflow. Prefer deterministic checks. Execute within approved scope, verify actual results, and save a concise checkpoint with revision, evidence, remaining work and next action. Do not publish, spend or change global settings without approval.

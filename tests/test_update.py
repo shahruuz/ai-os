@@ -1,4 +1,5 @@
 import hashlib, json, subprocess, sys, tempfile, unittest, zipfile, os
+from unittest import mock
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; sys.path.insert(0,str(ROOT)); import update, package
 class Tests(unittest.TestCase):
@@ -31,4 +32,17 @@ class Tests(unittest.TestCase):
         real=self.p/'realhome'; real.mkdir(); link=self.p/'linkhome'; link.symlink_to(real); self.runcli('plan',self.z,'--sha256',self.sha,'--directory',self.plan,'--claude-home',link,'--codex-home',self.d,'--agents-home',self.a,ok=False); self.assertFalse(self.plan.exists())
     def test_rollback_drift(self):
         self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph()); f=self.c/'CLAUDE.md'; f.write_text('Later change'); self.runcli('rollback',self.plan,'--plan-sha',self.ph(),ok=False); self.assertEqual(f.read_text(),'Later change')
+    def test_write_without_fchmod(self):
+        # Windows Python before 3.13 has no os.fchmod. A failed write must leave the file and no temp file.
+        f=self.c/'new.md'
+        with mock.patch.object(update.os,'fchmod',side_effect=AttributeError('no fchmod'),create=True): update.write(f,b'x')
+        self.assertEqual(f.read_bytes(),b'x')
+        with mock.patch.object(update.os,'replace',side_effect=OSError('file in use')):
+            with self.assertRaises(OSError): update.write(f,b'y')
+        self.assertEqual(f.read_bytes(),b'x'); self.assertEqual(sorted(x.name for x in self.c.iterdir()),['CLAUDE.md','new.md'])
+    def test_windows_trusts_no_symlink(self):
+        # Windows reports uid 0 for every file, so a user's symlink looks like a trusted system link.
+        link=mock.Mock(**{'is_symlink.return_value':True,'lstat.return_value':mock.Mock(st_uid=0)})
+        with mock.patch.object(update.os,'name','posix'): self.assertFalse(update.linked(link))
+        with mock.patch.object(update.os,'name','nt'): self.assertTrue(update.linked(link))
 if __name__=='__main__': unittest.main()
