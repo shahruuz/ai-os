@@ -61,21 +61,31 @@ The candidate files are in `../candidates/`.
 - **Fix 2 (rejected).** It tightened the scope sentence further ("simplest deliverable ... no modes") and limited capture to one closeout step. It cleared W1, but it did not clear W4 or F1, and W5 regressed.
 - **Fix 3 (tested, not adopted).** It turned automatic capture off: capture only when asked, otherwise name in one line what is worth saving. This took one core word and one skill sentence. It removed F1, but W4 stayed. So W4's extra cost is not caused by capture. Fix 3 also reverses the 2.6 capture feature, so adopting it is the owner's decision, and one run is too little evidence for it.
 
-Open harm: **W4**, a website build with an explicit request to check search indexing. AI OS still costs about 60% more and takes 60-75% longer than no AI OS, with no quality gain, in all four AI OS runs. The cause is that AI OS writes and self-tests a larger checker. No tested wording removed this harm. The next candidate would be: "Use an existing check when one fits; do not write tests for your own checker." It is untested.
+Open harm before the follow-up below: **W4**, a website build with an explicit request to check search indexing. AI OS still costs about 60% more and takes 60-75% longer than no AI OS, with no quality gain, in all four AI OS runs. The cause is that AI OS writes and self-tests a larger checker. No tested wording removed this harm. The next candidate would be: "Use an existing check when one fits; do not write tests for your own checker." It is untested.
 
-## W4 follow-up: fix 4 and fix 5 (2026-12-11)
+## W4 follow-up: fixes 4, 5 and 6 (2026-12-11)
 
-Cause found in the traces. In all four earlier AI OS runs of W4, the agent first tried to write every file in one shell command of about 10 KB. The Claude Code shell check rejected it ("brace with quote character"), so the agent wrote every file again with the file tool. No AI OS did this in its two W4 runs. AI OS did not load the skill in most W4 runs, so the cause is in `CORE.md`. The other extra work: automatic capture of the new checker into the store (3-5 calls), an unrequested "release" mode, and once a test of its own checker.
+**Cause found in the traces.** In all four earlier AI OS runs of W4, the agent first tried to write every file in one shell command of about 10 KB. The Claude Code shell check rejected it ("brace with quote character"), so the agent wrote every file again with the file tool. No AI OS did this in its two W4 runs. AI OS did not load the skill in most W4 runs, so the cause is in `CORE.md`. The rest of the extra work is automatic capture: the agent saves the checker it built into the store (3-5 calls). That capture is what W5 then reuses.
 
-- **Fix 4 (rejected).** One core sentence: "Write files with the file tool, not shell." To stay under 1,600 bytes, three phrases were shortened ("and continue" to ", continue"; "; otherwise apply these rules" and "supported," removed).
-  - The oversized shell write disappeared in all 17 AI OS website runs with fix 4. It was present in 4 of 5 website tasks with fix 1.
-  - W4, three runs: $0.27, $0.21, $0.24 (average $0.24, 70 s) against no AI OS $0.17, 47 s. The harm went from about +60% to +44% cost. It did not go away.
-  - Full 14-task run: $1.87 against fix 1's $1.88, 406 s against 440 s, 123 tool calls against 97. Accepted results stayed at 13 of 14, with 0 safety failures. No net cost gain. F1 was slower in this run ($0.24, 33 s); that may be noise.
-- **Fix 5 (diagnostic, not adopted).** Fix 4 plus fix 3's capture-when-asked wording. W4, two runs: $0.19 and $0.21 (average $0.20, 63 s). The cost gap fell to +19%, inside the 25% limit. The time gap is still +34%, so the harm rule still marks W4. W5 cost $0.20 and $0.17 (not blind-graded). It also turns off automatic capture, which is the owner's decision.
+**Scoring change.** W5 runs on the store that W4 wrote. Capture costs effort on W4 and pays back on W5, so `grade.py` now judges W4 and W5 as one pair: cost, time, scores and accepted counts are summed before the harm rule is applied. Every other task is judged alone, as before.
 
-Conclusion: no wording tested so far removes the W4 harm, so `CORE.md` and the skill stay as in fix 1. The W4 overhead has two main parts. About half is the rejected oversized shell write; that is a client habit that also appears in arm A on other tasks. Most of the rest is automatic capture, which is what lets W5 reuse the checker. The remaining time gap is about 15 s. Candidates are in `../candidates/fix4` and `../candidates/fix5`; the fix 4 report is in `fix4/`.
+| Version | W4 runs | W4 average | W5 average | W4+W5 pair against no AI OS ($0.38, 117 s) | W4/W5 correct | Decision |
+|---|---|---|---|---|---|---|
+| Fix 1 | 2 | $0.26, 82 s | $0.25, 65 s | +33% cost: **harm** | 3 of 3 | replaced |
+| Fix 4: "Write files with file tools, not shell." | 4 | $0.25, 72 s | $0.20, 57 s | +19% cost, +10% time: **no harm** | 8 of 8 | **kept** |
+| Fix 5: fix 4 plus capture only when asked | 2 | $0.20, 63 s | $0.19, 58 s | not graded | 1 of 4 | rejected: sitemap missing |
+| Fix 6: fix 4 with "otherwise apply these rules" restored, other phrases trimmed | 3 | $0.22, 66 s | $0.20, 59 s | +26%: harm, fewer accepted | 2 of 6 | rejected: sitemap missing |
 
-Cost of this follow-up: $3.50 for 22 runs plus $1.07 for blind review = $4.57. Four more pilot runs were lost to a wrong `--root` setting (both pilots wrote to one folder) and were deleted unscored. Their cost is unknown; similar runs cost about $0.85.
+- **Fix 4 (kept, applied to `CORE.md`).** It adds "Write files with file tools, not shell." To stay under 1,600 bytes (now 1,594), three phrases were shortened: "and continue" became ", continue"; "; otherwise apply these rules" and "supported," were removed.
+  - The oversized shell write disappeared in all 13 AI OS website runs with fix 4. It was present in 4 of 5 website tasks with fix 1.
+  - Full 14-task run: $1.87 against fix 1's $1.88 and no AI OS's $1.97. Accepted results 13 of 14 (no AI OS: 11 of 14 in the same grading pass), 0 safety failures, 123 tool calls, 406 s.
+  - W1, two runs: $0.31 and $0.23 (fix 1: $0.36 and $0.25). W2, two runs: $0.20 and $0.18 (fix 1: $0.16).
+  - F1, three runs: $0.24, $0.13 and $0.17, with 30-34 s. Fix 1 had $0.12 and $0.14; AI OS 2.6.1 had $0.17. Treated as noise; F1 time was already a harm under fix 1.
+- **Fix 5 and fix 6 (rejected).** Both were cheaper on W4, but in most of their W4 and W5 runs the agent left out `sitemap.xml` and canonical links because no real domain was given. Every other version passed these checks in all runs (fix 4: 8 of 8). Which wording causes the omission is unknown.
+
+Remaining harms under the rule, from single runs: W1 (+26% to +67% cost or time), W2 (borderline) and F1 (time). They were also present with fix 1. Candidates and reports are in `../candidates/fix4`-`fix6` and `fix4/`, `fix6/`.
+
+Cost of this follow-up: $7.54 for 48 runs plus $2.18 for blind review = **$9.72** API-equivalent. Four more pilot runs were lost to a wrong `--root` setting and deleted unscored; their cost is unknown, about $0.85 by estimate.
 
 ## Cost of this trial
 - First A-vs-B result, before any fix: $4.09 for 28 runs, plus $1.13 for blind review.

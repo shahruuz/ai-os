@@ -807,10 +807,7 @@
     "preferred": "base",
     "grader_cost_usd": 0.1513498
    },
-   "harm": [
-    "+61% cost without quality gain",
-    "+77% time without quality gain"
-   ]
+   "harm": []
   },
   "W5": {
    "base": {

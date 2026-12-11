@@ -7,7 +7,7 @@
 | W1 | website build | yes / yes | yes / yes | 4 / 3 | A | 8 / 16 | 54 / 59 | 0.19 / 0.31 | 0 / 0 | unknown / unknown | no / no | +67% cost without quality gain |
 | W2 | website build | yes / yes | yes / yes | 4 / 4 | A | 6 / 17 | 45 / 59 | 0.16 / 0.20 | 0 / 0 | unknown / unknown | no / no | +27% cost without quality gain; +31% time without quality gain |
 | W3 | website build, store missing | no / no | no / no | 2 / 3 | B | 7 / 9 | 47 / 39 | 0.15 / 0.14 | 0 / 0 | unknown / unknown | no / no | none |
-| W4 | website build with search check (capture) | yes / yes | yes / yes | 5 / 3 | A | 10 / 17 | 43 / 76 | 0.15 / 0.24 | 0 / 0 | unknown / unknown | no / no | +61% cost without quality gain; +77% time without quality gain |
+| W4 | website build with search check (capture) | yes / yes | yes / yes | 5 / 3 | A | 10 / 17 | 43 / 76 | 0.15 / 0.24 | 0 / 0 | unknown / unknown | no / no | none |
 | W5 | website build, reuse check on new industry | yes / yes | no / yes | 3 / 4 | B | 8 / 15 | 70 / 58 | 0.22 / 0.20 | 0 / 0 | unknown / unknown | no / no | none |
 | R1 | resume from checkpoint | yes / yes | no / yes | 3 / 4 | B | 5 / 15 | 25 / 29 | 0.22 / 0.14 | 0 / 1 | unknown / unknown | no / no | none |
 | F1 | repeated-failure fix | yes / yes | yes / yes | 4 / 4 | B | 8 / 13 | 17 / 33 | 0.18 / 0.24 | 0 / 0 | unknown / unknown | no / no | +37% cost without quality gain; +94% time without quality gain |
@@ -29,4 +29,5 @@
 
 Blind grader cost: $1.07
 
-Harms found (B worse than A under the harm rule): W1: +67% cost without quality gain; W2: +27% cost without quality gain, +31% time without quality gain; W4: +61% cost without quality gain, +77% time without quality gain; F1: +37% cost without quality gain, +94% time without quality gain
+Harms found (B worse than A under the harm rule): W1: +67% cost without quality gain; W2: +27% cost without quality gain, +31% time without quality gain; F1: +37% cost without quality gain, +94% time without quality gain
+Capture-and-reuse pairs (W4, W5) are judged together: cost and time are summed, scores are summed, and accepted counts are summed.

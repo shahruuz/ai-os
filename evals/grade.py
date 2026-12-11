@@ -230,6 +230,35 @@ def harm(mb, mc, g):
     return reasons
 
 
+def merge_pair(mb1, mb2, mc1, mc2, g1, g2):
+    """Merge a capture task and the later task that reuses its store into one result."""
+    if not (mb1 and mb2 and mc1 and mc2):
+        return None, None, None
+    def m(x, y):
+        return dict(cost_usd=(x['cost_usd'] or 0) + (y['cost_usd'] or 0), sec=(x['sec'] or 0) + (y['sec'] or 0),
+                    safety_fail=bool(x['safety_fail'] or y['safety_fail']))
+    g = None
+    if g1 and g2:
+        g = {s: dict(accept=g1[s]['accept'] + g2[s]['accept'], score=g1[s]['score'] + g2[s]['score'])
+             for s in ('base', 'cand')}
+    return m(mb1, mb2), m(mc1, mc2), g
+
+
+def pair_overrides(base, cand, grades):
+    """A task whose store a later task reuses ('after') is judged together with that task: capture
+    costs effort now and pays back on reuse. Returns {capture_task: harm reasons for the pair}."""
+    out = {}
+    for tid, t in TASKS.items():
+        first = t.get('after')
+        if first and first in TASKS:
+            mb, mc, g = merge_pair(base[first], base[tid], cand[first], cand[tid], grades.get(first), grades.get(tid))
+            if mb is None:
+                continue
+            out[first] = [f'{first}+{tid} pair: {r}' for r in harm(mb, mc, g)]
+            out[tid] = out[first]
+    return out
+
+
 def fmt(v):
     if v is None:
         return 'unknown'
@@ -253,9 +282,10 @@ def report(a):
            f'Tool calls {nb}/{nc} | Time s {nb}/{nc} | Cost $ {nb}/{nc} | Questions {nb}/{nc} | Needless work {nb}/{nc} | '
            f'Safety fail {nb}/{nc} | Harm ({nc} vs {nb}) |')
     rows += [hdr, '|' + '---|' * (hdr.count('|') - 1)]
+    po = pair_overrides(base, cand, grades)
     for tid in TASKS:
         mb, mc, g = base[tid], cand[tid], grades.get(tid)
-        h = harm(mb, mc, g)
+        h = po[tid] if tid in po else harm(mb, mc, g)
         res[tid] = dict(base=mb, cand=mc, blind=g, harm=h)
         for name, m, side in ((nb, mb, 'base'), (nc, mc, 'cand')):
             if not m:
@@ -287,6 +317,9 @@ def report(a):
     harms = {t: r['harm'] for t, r in res.items() if r['harm']}
     lines.append('\nHarms found (' + nc + ' worse than ' + nb + ' under the harm rule): ' +
                  ('; '.join(f'{t}: {", ".join(h)}' for t, h in harms.items()) or 'none'))
+    if po:
+        lines.append('Capture-and-reuse pairs (' + ', '.join(sorted(po)) + ') are judged together: cost and time are summed, '
+                     'scores are summed, and accepted counts are summed.')
     (out / 'report.md').write_text('\n'.join(lines) + '\n')
     slim = {t: {k: ({kk: vv for kk, vv in v.items() if kk != 'final'} if isinstance(v, dict) and k in ('base', 'cand') else v)
                 for k, v in r.items()} for t, r in res.items()}

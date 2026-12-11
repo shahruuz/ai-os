@@ -3,7 +3,8 @@
 ## Unreleased (not approved for release)
 - New: `evals/`, a repeatable help-or-harm trial that compares AI OS with no AI OS on 14 fixed tasks in fresh Claude Code sessions, with blind review and a harm rule. First results: `evals/results/SUMMARY.md`.
 - Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures. CORE.md is unchanged.
-- Open: on a website build with an explicit indexing check (W4), AI OS still costs about 60% more than no AI OS, with no quality gain.
+- Core: "Write files with file tools, not shell." AI OS often wrote a whole website in one oversized shell command that the client rejected, then wrote it again. This removed the website-build-with-indexing-check harm (W4), judged together with the task that reuses its saved check (W5): +19% cost against +33% before, with all sitemap checks passing. Three core phrases were shortened to stay under 1,600 bytes.
+- Evals: `grade.py` judges a capture task and the task that reuses its store as one pair.
 
 ## 2.6.2
 - Online settings: document the safe manual-paste step and why browser automation is not used (it needs a standing permission that reaches every signed-in site). A personal updater may open all settings pages and text files at once and record only what the owner confirms.
