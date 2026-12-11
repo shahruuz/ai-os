@@ -58,4 +58,8 @@ class Tests(unittest.TestCase):
         q=self.runcli('plan',self.z,'--sha256',self.sha,'--profile',self.p/'nope.json','--directory',self.plan,'--claude-home',self.c,'--codex-home',self.d,'--agents-home',self.a,ok=False); self.assertIn('Profile not found',q.stderr); self.assertNotIn('Traceback',q.stderr)
     def test_mixed_line_endings_kept(self):
         f=self.c/'CLAUDE.md'; f.write_bytes(b'Rule one\r\nRule two\n'); self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph()); self.assertTrue(f.read_bytes().startswith(b'Rule one\r\nRule two\n'))
+    def test_crlf_block_then_lf_line(self):
+        # A CRLF file got a CRLF block; then a tool appended one LF line. The next update must still work.
+        f=self.c/'CLAUDE.md'; f.write_bytes(b'Unrelated rule\r\n'); self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph())
+        f.write_bytes(f.read_bytes()+b'Appended\n'); p=self.p/'next'; self.makeplan(where=p); self.runcli('apply',p,'--plan-sha',self.ph(p)); self.assertIn(b'Appended',f.read_bytes())
 if __name__=='__main__': unittest.main()

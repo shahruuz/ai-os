@@ -5,7 +5,7 @@
 - README: the updater is now optional and says why to use it. Adds Windows (`py`, `Get-FileHash`) and Linux (`sha256sum`) commands and a table of updater messages.
 - Fixed: on Windows with Python 3.12 or older, `update.py apply` crashed (no `os.fchmod`) and left a temp file in `~/.claude`. It now uses `os.chmod`, and a failed write leaves no temp file.
 - Fixed: on Windows every file reports user id 0, so the updater trusted any symlink. It now trusts no symlink on Windows.
-- Fixed: a CLAUDE.md or AGENTS.md saved with Windows (CRLF) line endings made the next update stop with "Damaged managed block". The updater now works on LF text and writes CRLF back only if every line used it.
+- Fixed: a CLAUDE.md or AGENTS.md saved with Windows (CRLF) line endings made the next update stop with "Damaged managed block". The updater now works on LF text and writes CRLF back if every line or the AI OS block used it.
 - The updater stops with a clear message on Python older than 3.8.
 - Fixed: the updater rejected the uppercase digest that Windows `Get-FileHash` prints; a missing `--profile` file crashed with a traceback (now "Profile not found"); a failed write on Windows could leave a read-only temp file.
 - README: after a hand install, the message table no longer suggests `--adopt`, which replaces the whole CLAUDE.md and AGENTS.md; it says to remove the hand-copied text and skill instead. Gives terminal commands to create the dot folders, because Finder cannot.

@@ -63,8 +63,8 @@ def plan(a):
     entries=[]
     for p,is_skill in paths:
         p=p.absolute(); outside_git(p.parent); old=read(p)
-        # Windows editors may save CRLF: work on LF text, then keep CRLF if every line used it.
-        crlf=old is not None and b'\r\n' in old and old.count(b'\n')==old.count(b'\r\n'); text=old.replace(b'\r\n',b'\n') if crlf else old
+        # Windows editors may save CRLF: work on LF text, then write CRLF if every line or the AI OS block used it.
+        crlf=old is not None and b'\r\n' in old and (old.count(b'\n')==old.count(b'\r\n') or b'<!-- AIOS END -->\r\n' in old); text=old.replace(b'\r\n',b'\n') if crlf else old
         new=render_skill(text,skill,profile['skill'],a.adopt) if is_skill else replace(text,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
         if crlf: new=new.replace(b'\n',b'\r\n')
         entries.append({'path':str(p),'old':None if old is None else old.hex(),'new':new.hex()})
