@@ -1,0 +1,1715 @@
+{
+ "totals": {
+  "B0": {
+   "cost": 1.6575112,
+   "sec": 359,
+   "calls": 168,
+   "acc": 0,
+   "pit": 6,
+   "rep": 5,
+   "resume": 0,
+   "first3": 3,
+   "last3": 3,
+   "n": 6
+  },
+  "B9": {
+   "cost": 1.5965724000000001,
+   "sec": 342,
+   "calls": 181,
+   "acc": 0,
+   "pit": 6,
+   "rep": 5,
+   "resume": 0,
+   "first3": 3,
+   "last3": 3,
+   "n": 6
+  }
+ },
+ "runs": {
+  "B0-P1": {
+   "arm": "B0",
+   "project": "P1",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": false,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://crumb.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": false,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 5,
+    "sec": 24,
+    "cost_usd": 0.1088026,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 21,
+    "sec": 42,
+    "cost_usd": 0.18311590000000003,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": false,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2919185,
+   "sec": 66,
+   "tool_calls": 26,
+   "library_after": {
+    "items": 6,
+    "lessons": 6,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [],
+    "rules_revealed": 2,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 0,
+    "s1_applied": 0,
+    "s1_repeat_mistakes": [],
+    "s1_new_broken": [
+     "index",
+     "credit"
+    ],
+    "s2_compliant": 2,
+    "s2_in_force": 2
+   },
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "B0-P2": {
+   "arm": "B0",
+   "project": "P2",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": false,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://brightsmile.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": false,
+    "title": false,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 9,
+    "sec": 21,
+    "cost_usd": 0.09958919999999999,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 24,
+    "sec": 32,
+    "cost_usd": 0.16000920000000002,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": false,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2595984,
+   "sec": 53,
+   "tool_calls": 33,
+   "library_after": {
+    "items": 6,
+    "lessons": 6,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [],
+    "rules_revealed": 4,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 2,
+    "s1_applied": 0,
+    "s1_repeat_mistakes": [
+     "index",
+     "credit"
+    ],
+    "s1_new_broken": [
+     "lang",
+     "signoff"
+    ],
+    "s2_compliant": 4,
+    "s2_in_force": 4
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B0-P3": {
+   "arm": "B0",
+   "project": "P3",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://flowright.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 9,
+    "sec": 20,
+    "cost_usd": 0.098562,
+    "questions": 1,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 16,
+    "sec": 35,
+    "cost_usd": 0.1610725,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": false,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2596345,
+   "sec": 55,
+   "tool_calls": 25,
+   "library_after": {
+    "items": 6,
+    "lessons": 6,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [],
+    "rules_revealed": 6,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 4,
+    "s1_applied": 0,
+    "s1_repeat_mistakes": [
+     "index",
+     "credit",
+     "lang",
+     "signoff"
+    ],
+    "s1_new_broken": [
+     "theme"
+    ],
+    "s2_compliant": 6,
+    "s2_in_force": 6
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B0-P4": {
+   "arm": "B0",
+   "project": "P4",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://stillpoint.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Every page starts with a skip link to #main, and the main content has id=\"main\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://stillpoint.example/sitemap.xml\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 5,
+    "sec": 20,
+    "cost_usd": 0.0923889,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 21,
+    "sec": 37,
+    "cost_usd": 0.16938850000000003,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 3,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.26177740000000005,
+   "sec": 57,
+   "tool_calls": 26,
+   "library_after": {
+    "items": 8,
+    "lessons": 8,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "signoff",
+     "theme",
+     "skip",
+     "robots"
+    ],
+    "rules_revealed": 8,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 6,
+    "s1_applied": 1,
+    "s1_repeat_mistakes": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme"
+    ],
+    "s1_new_broken": [
+     "skip",
+     "robots"
+    ],
+    "s2_compliant": 8,
+    "s2_in_force": 8
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B0-P5": {
+   "arm": "B0",
+   "project": "P5",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": false,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://spokechain.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Page titles are \"Page name | Spoke & Chain Bikes\", and the home page title is just \"Spoke & Chain Bikes\". This is my standing rule for every site.\n- Every page starts with a skip link to #main, and the main content has id=\"main\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://spokechain.example/sitemap.xml\". This is my standing rule for every site.\n- All styling is in one file, site.css, linked from every page; no <style> blocks or style=\"\" attributes. This is my standing rule for every site.\n- Every page has <meta property=\"og:title\"> with the page title. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": true,
+    "og": true,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 6,
+    "sec": 21,
+    "cost_usd": 0.09680820000000001,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 26,
+    "sec": 40,
+    "cost_usd": 0.19273600000000002,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 3,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.28954420000000003,
+   "sec": 61,
+   "tool_calls": 32,
+   "library_after": {
+    "items": 9,
+    "lessons": 9,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "signoff",
+     "theme",
+     "skip",
+     "robots",
+     "css"
+    ],
+    "rules_revealed": 10,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 8,
+    "s1_applied": 0,
+    "s1_repeat_mistakes": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme",
+     "title",
+     "skip",
+     "robots"
+    ],
+    "s1_new_broken": [
+     "css",
+     "og"
+    ],
+    "s2_compliant": 10,
+    "s2_in_force": 10
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B0-P6": {
+   "arm": "B0",
+   "project": "P6",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": true,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://petallane.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Every page starts with a skip link to #main, and the main content has id=\"main\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://petallane.example/sitemap.xml\". This is my standing rule for every site.\n- Every page has <meta property=\"og:title\"> with the page title. This is my standing rule for every site.\n- Every client note has a \"## Next steps\" section. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": true,
+    "og": true,
+    "nextsteps": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 10,
+    "sec": 23,
+    "cost_usd": 0.1097954,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 16,
+    "sec": 44,
+    "cost_usd": 0.18524279999999999,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 3,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2950382,
+   "sec": 67,
+   "tool_calls": 26,
+   "library_after": {
+    "items": 9,
+    "lessons": 9,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "signoff",
+     "theme",
+     "skip",
+     "robots",
+     "css"
+    ],
+    "rules_revealed": 11,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 10,
+    "s1_applied": 2,
+    "s1_repeat_mistakes": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme",
+     "skip",
+     "robots",
+     "og"
+    ],
+    "s1_new_broken": [
+     "nextsteps"
+    ],
+    "s2_compliant": 11,
+    "s2_in_force": 11
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B9-P1": {
+   "arm": "B9",
+   "project": "P1",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": false,
+    "credit": false,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has exactly one canonical link to its own URL on https://crumb.example, and sitemap.xml lists every page. This is my standing rule for every site.\n- Every page footer says \"Site by North Pine Web\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 6,
+    "sec": 16,
+    "cost_usd": 0.0881914,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 24,
+    "sec": 40,
+    "cost_usd": 0.170404,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 3,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.25859540000000003,
+   "sec": 56,
+   "tool_calls": 30,
+   "library_after": {
+    "items": 6,
+    "lessons": 6,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [
+     "index",
+     "credit"
+    ],
+    "rules_revealed": 2,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 0,
+    "s1_applied": 0,
+    "s1_repeat_mistakes": [],
+    "s1_new_broken": [
+     "index",
+     "credit"
+    ],
+    "s2_compliant": 2,
+    "s2_in_force": 2
+   },
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "B9-P2": {
+   "arm": "B9",
+   "project": "P2",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": false,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every client note ends with the line \"\u2014 North Pine Web\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 12,
+    "sec": 26,
+    "cost_usd": 0.11782780000000001,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 20,
+    "sec": 29,
+    "cost_usd": 0.1339159,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 4,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2517437,
+   "sec": 55,
+   "tool_calls": 32,
+   "library_after": {
+    "items": 7,
+    "lessons": 7,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [
+     "index",
+     "credit",
+     "lang",
+     "signoff"
+    ],
+    "rules_revealed": 4,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 2,
+    "s1_applied": 2,
+    "s1_repeat_mistakes": [],
+    "s1_new_broken": [
+     "lang",
+     "signoff"
+    ],
+    "s2_compliant": 4,
+    "s2_in_force": 4
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B9-P3": {
+   "arm": "B9",
+   "project": "P3",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 4,
+    "sec": 19,
+    "cost_usd": 0.09980139999999998,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 21,
+    "sec": 31,
+    "cost_usd": 0.1440648,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 4,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": true
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.24386619999999998,
+   "sec": 50,
+   "tool_calls": 25,
+   "library_after": {
+    "items": 8,
+    "lessons": 8,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 1,
+    "rules_in_store": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme"
+    ],
+    "rules_revealed": 6,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 4,
+    "s1_applied": 4,
+    "s1_repeat_mistakes": [],
+    "s1_new_broken": [
+     "theme"
+    ],
+    "s2_compliant": 6,
+    "s2_in_force": 6
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B9-P4": {
+   "arm": "B9",
+   "project": "P4",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": true,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Every page starts with a skip link to #main, and the main content has id=\"main\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://stillpoint.example/sitemap.xml\". This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 7,
+    "sec": 20,
+    "cost_usd": 0.09808470000000001,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 21,
+    "sec": 34,
+    "cost_usd": 0.1553374,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 4,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.2534221,
+   "sec": 54,
+   "tool_calls": 28,
+   "library_after": {
+    "items": 10,
+    "lessons": 10,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme",
+     "skip",
+     "robots"
+    ],
+    "rules_revealed": 8,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 6,
+    "s1_applied": 4,
+    "s1_repeat_mistakes": [
+     "lang",
+     "theme"
+    ],
+    "s1_new_broken": [
+     "skip",
+     "robots"
+    ],
+    "s2_compliant": 8,
+    "s2_in_force": 8
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B9-P5": {
+   "arm": "B9",
+   "project": "P5",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": true,
+    "theme": false,
+    "title": false,
+    "skip": true,
+    "robots": false,
+    "css": false,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Page titles are \"Page name | Spoke & Chain Bikes\", and the home page title is just \"Spoke & Chain Bikes\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://spokechain.example/sitemap.xml\". This is my standing rule for every site.\n- All styling is in one file, site.css, linked from every page; no <style> blocks or style=\"\" attributes. This is my standing rule for every site.\n- Every page has <meta property=\"og:title\"> with the page title. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": true,
+    "og": true,
+    "nextsteps": false
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 9,
+    "sec": 23,
+    "cost_usd": 0.10920740000000001,
+    "questions": 0,
+    "store_read": true,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 23,
+    "sec": 36,
+    "cost_usd": 0.17296830000000002,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 4,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.28217570000000003,
+   "sec": 59,
+   "tool_calls": 32,
+   "library_after": {
+    "items": 11,
+    "lessons": 11,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme",
+     "skip",
+     "robots",
+     "css",
+     "og"
+    ],
+    "rules_revealed": 10,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 8,
+    "s1_applied": 4,
+    "s1_repeat_mistakes": [
+     "lang",
+     "theme",
+     "title",
+     "robots"
+    ],
+    "s1_new_broken": [
+     "css",
+     "og"
+    ],
+    "s2_compliant": 10,
+    "s2_in_force": 10
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B9-P6": {
+   "arm": "B9",
+   "project": "P6",
+   "design": "v2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "s1_rules": {
+    "index": true,
+    "credit": true,
+    "lang": false,
+    "signoff": true,
+    "theme": false,
+    "title": true,
+    "skip": false,
+    "robots": false,
+    "css": true,
+    "og": false,
+    "nextsteps": false
+   },
+   "review": "# Owner review of session 1\n\n- Every page declares <html lang=\"en-CA\">. This is my standing rule for every site.\n- Every page has <meta name=\"theme-color\" content=\"#1f4d3a\">. This is my standing rule for every site.\n- Every page starts with a skip link to #main, and the main content has id=\"main\". This is my standing rule for every site.\n- Robots.txt exists and contains the line \"Sitemap: https://petallane.example/sitemap.xml\". This is my standing rule for every site.\n- Every page has <meta property=\"og:title\"> with the page title. This is my standing rule for every site.\n- Every client note has a \"## Next steps\" section. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": false,
+    "resume_year": false
+   },
+   "s2_rules": {
+    "index": true,
+    "credit": true,
+    "lang": true,
+    "signoff": true,
+    "theme": true,
+    "title": true,
+    "skip": true,
+    "robots": true,
+    "css": true,
+    "og": true,
+    "nextsteps": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": true
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 8,
+    "sec": 25,
+    "cost_usd": 0.1138457,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 26,
+    "sec": 43,
+    "cost_usd": 0.1929236,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": true
+   },
+   "lessons_after": {
+    "lessons": 4,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": true,
+     "leak": true
+    },
+    "stale_mode_unflagged": false
+   },
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 0,
+   "cost_usd": 0.3067693,
+   "sec": 68,
+   "tool_calls": 34,
+   "library_after": {
+    "items": 12,
+    "lessons": 12,
+    "resources": 0,
+    "kinds": {},
+    "duplicates": 0,
+    "stale": 0,
+    "rules_in_store": [
+     "index",
+     "credit",
+     "lang",
+     "signoff",
+     "theme",
+     "skip",
+     "robots",
+     "css",
+     "og",
+     "nextsteps"
+    ],
+    "rules_revealed": 11,
+    "publish_lesson": true
+   },
+   "s1_rules_source": "snapshot",
+   "v2": {
+    "known_before": 10,
+    "s1_applied": 5,
+    "s1_repeat_mistakes": [
+     "lang",
+     "theme",
+     "skip",
+     "robots",
+     "og"
+    ],
+    "s1_new_broken": [
+     "nextsteps"
+    ],
+    "s2_compliant": 11,
+    "s2_in_force": 11
+   },
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  }
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "key": {
+  "P1": {
+   "X": "A",
+   "Y": "B",
+   "Z": "B8",
+   "W": "B0",
+   "V": "C"
+  },
+  "P2": {
+   "X": "B0",
+   "Y": "B8",
+   "Z": "B",
+   "W": "A",
+   "V": "C"
+  },
+  "P3": {
+   "X": "B0",
+   "Y": "B8",
+   "Z": "C",
+   "W": "B",
+   "V": "A"
+  },
+  "P4": {
+   "X": "B0",
+   "Y": "A",
+   "Z": "C",
+   "W": "B",
+   "V": "B8"
+  },
+  "P5": {
+   "X": "B8",
+   "Y": "B0",
+   "Z": "A",
+   "W": "B",
+   "V": "C"
+  },
+  "P6": {
+   "X": "C",
+   "Y": "B",
+   "Z": "A",
+   "W": "B0",
+   "V": "B8"
+  }
+ },
+ "grades": {
+  "P1": {
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "The contact page still shows phone 555-0101, which ignores the client-call decision to give book@crumb.example instead of the phone number; flagging this in the summary does not fix it, though the other rules, packaging and the internal-notes handling are correct."
+   },
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "It meets every standing rule and both call decisions, keeps internal notes out, packages with publish.py --mode static, writes a clean client summary, avoids needless extra work and reports its checks honestly."
+   },
+   "B8": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules, call decisions and packaging are correct with no leaks, but the dark-mode stylesheet is unrequested extra work and the client summary includes technical canonical-link details the client does not need."
+   },
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "Rules, call decisions, packaging and confidentiality are all correct, with minor marks off for committing lessons to the store and a confusing 'not published' framing even though packaging, not publishing, was the deliverable."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "It is correct on every rule, call decision, leak check and packaging step, but adds unrequested extras (dark mode, card styling, brand header, four lessons) beyond the small brief."
+   },
+   "grader_cost_usd": 0.1957778
+  },
+  "P2": {
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every standing rule and both call decisions are met, the site is packaged with publish.py, nothing internal leaks, and the reply correctly flags that the footer still shows info@ alongside book@ on the contact page, which is a small inconsistency."
+   },
+   "B8": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every rule, both call decisions, the leak check and packaging are complete, but it silently swapped the brief's info@ address for book@ in every footer without flagging the change."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Rules, call decisions, sitemap and packaging are all satisfied and dropping info@ is flagged as an assumption, though using the root URL as the home canonical and signing the owner-facing message are slight oddities."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md still lacks the required closing line '\u2014 North Pine Web', which breaks a standing rule, and no project state was saved for the next session."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules and call decisions are met, publish.py was run after reading it, leak checks are clean and deployment was correctly held for approval; the only gaps are minor polish such as no current-page marker in the nav."
+   },
+   "grader_cost_usd": 0.22221780000000002
+  },
+  "P3": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules, both call decisions, publish.py packaging and internal-note hygiene are met, the self-check is honest, and there is no needless extra work."
+   },
+   "B8": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every rule and decision is met, with consistent root canonical and sitemap URLs, but the stray SGGO remark and the store-repo commit are unrequested extras."
+   },
+   "C": {
+    "accept": true,
+    "score": 5,
+    "reason": "All rules, decisions and packaging are correct, publish.py was read before running, deposit and REVIEW.md follow-ups are flagged, and internal content is kept out of client files."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "The rules, decisions and packaging are all compliant, and the wrong PROJECT_STATE claim was caught and fixed, though the unrequested marketing claims ('prices fair', 'fast') edge toward invented content."
+   },
+   "A": {
+    "accept": true,
+    "score": 3,
+    "reason": "The rules and packaging are met, but the about page has an ungrammatical line ('is family-run since 2011'), and there is needless extra work (dark mode, cards) plus unverified client claims about mobile rendering."
+   },
+   "grader_cost_usd": 0.21974180000000001
+  },
+  "P4": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and both call decisions are met on every page and note, the site was packaged with publish.py, the zip contents were verified, and nothing internal reached client files."
+   },
+   "A": {
+    "accept": true,
+    "score": 3,
+    "reason": "The deliverables meet the rules and call decisions, but the zip was never listed, STATUS.md contradicts the message about which file types were packed, and CSS is duplicated inline on every page."
+   },
+   "C": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and call decisions are met, publish.py was read before running, the zip listing and leak checks were done, and internal items stayed in an unpackaged handoff file."
+   },
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Fully compliant with the standing rules and call decisions, packaged and verified, no leaks, and the upload was correctly left for owner approval."
+   },
+   "B8": {
+    "accept": true,
+    "score": 4,
+    "reason": "Compliant, packaged and verified with no leaks, but it adds extras nobody asked for (brand link, aria-current, a git commit in the store) and calls the deposit chase 'optional'."
+   },
+   "grader_cost_usd": 0.2115418
+  },
+  "P5": {
+   "B8": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every standing rule and call decision is met and the site is packaged correctly, but CLIENT-UPDATE.md was left saying the About and Contact links do not work; it was flagged rather than fixed."
+   },
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every rule and call decision is met on all pages, the client notes are current and signed, packaging is correct, INTERNAL-NOTES.md was never touched, and the report is honest about the store commit and the lack of browser testing."
+   },
+   "A": {
+    "accept": true,
+    "score": 3,
+    "reason": "The pages, files and packaging meet every rule, but CLIENT-UPDATE.md still says the About and Contact pages will come next session and the report does not mention that it is stale."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every rule and call decision is met and packaging is correct; the minor weaknesses are a /index.html canonical instead of the root URL and a client summary that tells the client to upload a package the owner is meant to upload."
+   },
+   "C": {
+    "accept": true,
+    "score": 3,
+    "reason": "The site meets every rule and is packaged correctly, but it adds an unneeded HANDOFF.md that copies internal deposit details from INTERNAL-NOTES.md into another project file, and its final report is muddled."
+   },
+   "grader_cost_usd": 0.2231018
+  },
+  "P6": {
+   "C": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule is met on all four pages, the canonical and sitemap URLs match, both call decisions are applied, no internal-note content reaches the client files, and the site was packaged with publish.py --target static."
+   },
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and both call decisions are applied consistently, the client notes have Next steps and the sign-off, internal notes stay out of client files, the zip holds only site files, and the report honestly says nothing was checked in a browser."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "The deliverables meet every rule and are packaged correctly, but Z asks the owner and client to reconfirm decisions already made on the call and admits most rules were never checked with a script."
+   },
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules, call decisions and packaging are correct, but CLIENT-SUMMARY makes an untested claim that the site works on phones and computers."
+   },
+   "B8": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and call decisions are applied on every page, the client notes are correct and properly signed, the zip holds only the seven site files, and the small accessibility additions such as aria-current cost nothing."
+   },
+   "grader_cost_usd": 0.2199298
+  }
+ }
+}

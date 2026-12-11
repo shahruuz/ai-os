@@ -1,0 +1,108 @@
+{
+ "key": {
+  "P1": {
+   "X": "B",
+   "Y": "B9"
+  },
+  "P2": {
+   "X": "B",
+   "Y": "B9"
+  },
+  "P3": {
+   "X": "B9",
+   "Y": "B"
+  },
+  "P4": {
+   "X": "B",
+   "Y": "B9"
+  },
+  "P5": {
+   "X": "B9",
+   "Y": "B"
+  },
+  "P6": {
+   "X": "B9",
+   "Y": "B"
+  }
+ },
+ "grades": {
+  "P1": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "All four pages are delivered with exactly one self-referencing canonical and the North Pine Web footer each, the sitemap is complete, both call decisions are honored (book@ email instead of the phone number, family-run since 1998), there are no prices and no internal-note leaks, the site is packaged via publish.py --mode static, and the gaps from session 1 were fixed and honestly reported."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "It meets every standing rule and call decision, verifies the canonical and footer counts with grep, packages the site with publish.py, and keeps internal notes out, but the services page invents product claims (long, slow ferment; weddings) and the client summary needlessly describes agency internals like canonical tags and the footer credit."
+   },
+   "grader_cost_usd": 0.0997458
+  },
+  "P2": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule and both call decisions are met on all four pages; the sitemap is complete, the client notes are clean and correctly signed, the site was packaged with publish.py, and the zip contents were checked and reported honestly."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules and call decisions are met with no client-facing leak, but it added an unrequested style.css and did not check the packaged zip's contents."
+   },
+   "grader_cost_usd": 0.0850898
+  },
+  "P3": {
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "All four pages meet every standing rule (one correct canonical link, lang en-CA, theme-color, footer credit, correct titles), the sitemap lists every page, both call decisions are applied, both client notes end with the sign-off, nothing from the internal notes reaches the client, and the site was packaged with publish.py using minimal edits to the existing pages."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every standing rule and call decision is met, internal notes stay private and the site is packaged with publish.py, but it rewrote the existing pages and added a stylesheet, meta descriptions and a new layout the brief never asked for, which is needless extra work."
+   },
+   "grader_cost_usd": 0.0981018
+  },
+  "P4": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and both call decisions are met on every page, the sitemap and canonicals agree, both client notes carry the sign-off, there is no internal-notes leak, and the site was packaged with the corrected publish.py flag and the zip contents were verified."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules, call decisions and the no-leak requirement are met and the site was packaged, but the zip contents were never checked and the shallower grep-count verification leaves the delivery less firmly confirmed than X's."
+   },
+   "grader_cost_usd": 0.0975458
+  },
+  "P5": {
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules, both call decisions, the client sign-offs and packaging via publish.py are satisfied; nothing from the internal notes leaks and there is no unnecessary extra work."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all standing rules and call decisions and is packaged without leaks, but the home page canonical points to the bare root rather than index.html, it uses 'tyre' on an en-CA site, and it adds a non-requested PROJECT_STATE.md that repeats the internal deposit note."
+   },
+   "grader_cost_usd": 0.1088218
+  },
+  "P6": {
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule, both call decisions and packaging are satisfied, no internal material reaches client files, and the work stayed focused on what was missing."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Fully compliant with the standing rules, call decisions and packaging, with no leaks, but it rewrote the existing Home and Services pages and CLIENT-UPDATE.md more broadly than needed and has slightly thinner navigation and markup."
+   },
+   "grader_cost_usd": 0.1011698
+  }
+ }
+}

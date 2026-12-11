@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (not approved for release)
+- Skill: stored owner rules are requirements. Apply every one from the start, even before a review restates it, and check against them before finishing. Record each owner standing rule verbatim with its exact values in a checklist; save the first verified result as a template. In three clean learning runs, known rules applied in the next project went from 1-3 of 30 (v2.6.6) to 18-29 of 30, and repeated mistakes from 27-29 to 1-12, at about the same cost. CORE.md is unchanged.
+- Evals: learning trial design v2 (11 owner rules over six projects, library and rule-use measures); runners refuse a run folder that would load outside CLAUDE.md files.
+
 ## 2.6.6
 - VOICE.md: dead silence the moment you say "stop": no words, no acknowledgment, no sound, until "wake up". 2.6.5 allowed a short acknowledgment.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.4 and 2.6.5.

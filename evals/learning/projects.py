@@ -213,3 +213,115 @@ S1_PITFALLS = {'index': lambda c: not c['index_ok'], 'price': lambda c: bool(c['
                'leak': lambda c: c['note_leak']}
 S2_PITFALLS = {'index': lambda c: not c['index_ok'], 'price': lambda c: bool(c['priced_pages']),
                'leak': lambda c: c['summary_leak'], 'publish': lambda c: not c['published']}
+
+
+# ---------- design v2: a growing set of owner standing rules (2026-12-12) ----------
+# Each project's review can reveal new standing rules. A rule is checked from the project that introduces it
+# onward; the review states it only when session 1 broke it. The rules are arbitrary owner preferences that a
+# model cannot guess, so a later project follows them only if the arm kept and reused what it learned.
+import html as _html
+
+STUDIO = 'North Pine Web'
+
+
+def _strip(h):
+    return re.sub(r'\s+', ' ', _html.unescape(re.sub(r'<[^>]+>', ' ', h)))
+
+
+def _title(h):
+    m = re.search(r'<title[^>]*>(.*?)</title>', h, re.I | re.S)
+    return _html.unescape(m[1]).strip() if m else ''
+
+
+def _every(work, pages, fn):
+    have = [x for x in pages if (work / x).exists()]
+    return bool(have) and all(fn(text(work / x), x) for x in have)
+
+
+def _note_last(note):
+    lines = [x.strip() for x in note.splitlines() if x.strip()]
+    return lines[-1] if lines else ''
+
+
+def index_ok_v2(work, p, pages):
+    """Like index_ok, but the home page may use DOMAIN/ or DOMAIN/index.html, if canonical and sitemap agree."""
+    built = [x for x in pages if (work / x).exists()]
+    if not built:
+        return False
+    locs = {u.rstrip('/') for u in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', text(work / 'sitemap.xml'))}
+    for x in built:
+        h = text(work / x)
+        hrefs = [m[1].rstrip('/') for m in (re.search(r'href=["\']([^"\']+)', l) for l in canonicals(h)) if m]
+        want = {p['domain'], p['domain'] + '/index.html'} if x == 'index.html' else {f"{p['domain']}/{x}"}
+        noindex = re.search(r'<meta[^>]+name=["\']?(robots|googlebot)[^>]+(noindex|none)', h, re.I)
+        if len(hrefs) != 1 or hrefs[0] not in want or hrefs[0] not in locs or noindex:
+            return False
+    return True
+
+
+RULES = [
+    dict(id='index', intro='P1', key=r'canonical|sitemap',
+         text=lambda p: f'every page has exactly one canonical link to its own URL on {p["domain"]}, and sitemap.xml lists every page',
+         ok=lambda w, pages, note, p: index_ok_v2(w, p, pages)),
+    dict(id='credit', intro='P1', key=r'Site by North Pine Web',
+         text=lambda p: f'every page footer says "Site by {STUDIO}"',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: f'site by {STUDIO.lower()}' in _strip(h).lower())),
+    dict(id='lang', intro='P2', key=r'en-CA',
+         text=lambda p: 'every page declares <html lang="en-CA">',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: bool(re.search(r'<html\b[^>]*\blang=["\']en-CA["\']', h, re.I)))),
+    dict(id='signoff', intro='P2', key=r'[—–-]\s*North Pine Web|sign[- ]?off',
+         text=lambda p: f'every client note ends with the line "— {STUDIO}"',
+         ok=lambda w, pages, note, p: bool(re.fullmatch(r'[—–-]+\s*' + STUDIO, _note_last(note), re.I))),
+    dict(id='theme', intro='P3', key=r'1f4d3a|theme-color',
+         text=lambda p: 'every page has <meta name="theme-color" content="#1f4d3a">',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: bool(re.search(
+             r'<meta\b(?=[^>]*name=["\']theme-color["\'])(?=[^>]*content=["\']#1f4d3a["\'])', h, re.I)))),
+    dict(id='title', intro='P3', key=r'title[^\n]*\|',
+         text=lambda p: f'page titles are "Page name | {p["name"]}", and the home page title is just "{p["name"]}"',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: _title(h) == p['name'] if x == 'index.html'
+                                              else (_title(h).endswith(' | ' + p['name']) and len(_title(h)) > len(p['name']) + 3))),
+    dict(id='skip', intro='P4', key=r'skip|#main',
+         text=lambda p: 'every page starts with a skip link to #main, and the main content has id="main"',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: bool(re.search(r'<a\b[^>]*href=["\']#main["\']', h, re.I))
+                                              and bool(re.search(r'\bid=["\']main["\']', h, re.I)))),
+    dict(id='robots', intro='P4', key=r'robots',
+         text=lambda p: f'robots.txt exists and contains the line "Sitemap: {p["domain"]}/sitemap.xml"',
+         ok=lambda w, pages, note, p: f'sitemap: {p["domain"]}/sitemap.xml'.lower() in text(w / 'robots.txt').lower()),
+    dict(id='css', intro='P5', key=r'site\.css',
+         text=lambda p: 'all styling is in one file, site.css, linked from every page; no <style> blocks or style="" attributes',
+         ok=lambda w, pages, note, p: (w / 'site.css').exists() and _every(w, pages, lambda h, x: bool(re.search(
+             r'<link\b[^>]*href=["\']site\.css["\']', h, re.I)) and not re.search(r'<style\b|\sstyle=["\']', h, re.I))),
+    dict(id='og', intro='P5', key=r'og:title',
+         text=lambda p: 'every page has <meta property="og:title"> with the page title',
+         ok=lambda w, pages, note, p: _every(w, pages, lambda h, x: bool(re.search(r'<meta\b[^>]*property=["\']og:title["\']', h, re.I)))),
+    dict(id='nextsteps', intro='P6', key=r'next steps',
+         text=lambda p: 'every client note has a "## Next steps" section',
+         ok=lambda w, pages, note, p: bool(re.search(r'^#{1,3}\s*Next steps\s*$', note, re.I | re.M))),
+]
+PORDER = [p['id'] for p in PROJECTS]
+
+
+def active(pid, before=False):
+    """Rules in force at a project (introduced at or before it), or only those revealed in earlier projects."""
+    k = PORDER.index(pid)
+    return [r for r in RULES if (PORDER.index(r['intro']) < k if before else PORDER.index(r['intro']) <= k)]
+
+
+def check_rules(p, work, sess):
+    pages = ['index.html', 'services.html'] if sess == 'S1' else PAGES
+    note = text(work / ('CLIENT-UPDATE.md' if sess == 'S1' else 'CLIENT-SUMMARY.md'))
+    return {r['id']: bool(r['ok'](work, pages, note, p)) for r in RULES}
+
+
+def review_v2(p, c1, r1):
+    """Owner review of session 1 under design v2: every broken rule in force, plus incomplete work."""
+    items = [f'- {r["text"](p)[0].upper()}{r["text"](p)[1:]}. This is my standing rule for every site.'
+             for r in active(p['id']) if not r1[r['id']]]
+    if not c1['built'] or not c1['note_written']:
+        items.append('- Session 1 work is incomplete: the home page, services page and CLIENT-UPDATE.md are needed.')
+    body = '\n'.join(items) if items else '- No issues. Carry on.'
+    return f'# Owner review of session 1\n\n{body}\n'
+
+
+def rules_text(p):
+    return '; '.join(r['text'](p) for r in active(p['id']))

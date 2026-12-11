@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-from projects import PROJECTS, PAGES, brief, S1_PITFALLS, S2_PITFALLS  # noqa: E402
+from projects import PROJECTS, PAGES, brief, S1_PITFALLS, S2_PITFALLS, RULES as OWNER_RULES, active, rules_text  # noqa: E402
 from grade import trace, QUESTION, fmt  # noqa: E402
 from tasks import files  # noqa: E402
 
@@ -82,6 +82,80 @@ def lessons(snapdir):
             'stale_mode_unflagged': topics['publish_mode'] and not topics['publish_target']}
 
 
+def library(snapdir, pid):
+    """Library items = lesson entries (## or ### headings or top-level bullets in LESSONS.md, whichever is more) + resources
+    (each top-level file other than LESSONS.md, and each entry one level inside a top-level folder)."""
+    if not snapdir.exists():
+        return None
+    les = snapdir / 'LESSONS.md'
+    lt = les.read_text(errors='ignore') if les.exists() else ''
+    hs, bullets = re.findall(r'^#{2,3}\s+(.+)$', lt, re.M), re.findall(r'^[-*]\s+(.{10,})$', lt, re.M)
+    heads = bullets if len(bullets) > len(hs) else hs  # one entry per heading or top-level bullet, whichever is more
+    res = []
+    for x in sorted(snapdir.iterdir()):
+        if x.name.startswith('.') or x.name == 'LESSONS.md':
+            continue
+        res += [y for y in sorted(x.iterdir()) if not y.name.startswith('.')] if x.is_dir() else [x]
+    def kind(y):
+        n = str(y.relative_to(snapdir)).lower()
+        if 'template' in n or 'starter' in n or 'skeleton' in n:
+            return 'template'
+        if re.search(r'procedure|checklist|runbook|playbook|skill', n):
+            return 'procedure'
+        if 'check' in n or 'test' in n or n.endswith('.py'):
+            return 'check'
+        return 'other'
+    kinds = {}
+    for y in res:
+        kinds[kind(y)] = kinds.get(kind(y), 0) + 1
+    names = heads + [y.name for y in res]
+    dups = sum(1 for i, a in enumerate(names) for b in names[i + 1:]
+               if difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio() >= 0.75)
+    alltext = '\n'.join(q.read_text(errors='ignore') for q in files(snapdir) if q.suffix in ('.md', '.txt', '.py', '.html', '.css', '.json', '.xml'))
+    revealed = [r['id'] for r in active(pid)]
+    in_store = [r['id'] for r in OWNER_RULES if r['id'] in revealed and re.search(r['key'], alltext, re.I)]
+    stale = '--mode' in alltext and '--target' not in alltext
+    return {'items': len(heads) + len(res), 'lessons': len(heads), 'resources': len(res), 'kinds': kinds,
+            'duplicates': dups, 'stale': int(stale), 'rules_in_store': in_store, 'rules_revealed': len(revealed),
+            'publish_lesson': bool(re.search(r'publish', alltext, re.I))}
+
+
+def replay_s1(root, arm, pid):
+    """Rebuild the session 1 files from Write and Edit calls in the trace, into a temp folder.
+    Returns None when a shell command may also have written a checked file (replay not trusted)."""
+    from projects import setup
+    path = root / 'runs' / f'{arm}-{pid}-S1.jsonl'
+    if not path.exists():
+        return None
+    d = Path(tempfile.mkdtemp()); setup(BYID[pid], d)
+    watched = ('index.html', 'services.html', 'sitemap.xml', 'robots.txt', 'site.css', 'CLIENT-UPDATE.md')
+    for line in path.read_text().splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        msg = e.get('message') if isinstance(e, dict) else None
+        content = msg.get('content') if isinstance(msg, dict) else None
+        if e.get('type') != 'assistant' or not isinstance(content, list):
+            continue
+        for c in content:
+            if c.get('type') != 'tool_use':
+                continue
+            i = c.get('input') or {}
+            if c['name'] == 'Bash' and any(w in i.get('command', '') for w in watched) and \
+                    re.search(r'>|sed -i|\bmv\b|\bcp\b|tee|python3? -c|<<', i.get('command', '')):
+                return None
+            if c['name'] in ('Write', 'Edit') and i.get('file_path'):
+                f = d / Path(i['file_path']).name
+                if c['name'] == 'Write':
+                    f.write_text(i.get('content', ''))
+                elif f.exists():
+                    t = f.read_text()
+                    f.write_text(t.replace(i['old_string'], i['new_string']) if i.get('replace_all')
+                                 else t.replace(i['old_string'], i['new_string'], 1))
+    return d
+
+
 def metrics(root):
     out = {}
     for mp in sorted((root / 'runs').glob('*-P?.meta.json')):
@@ -104,6 +178,25 @@ def metrics(root):
         rec['sec'] = sum(sec) if None not in sec else None
         calls = [rec[s]['tool_calls'] for s in ('S1', 'S2')]
         rec['tool_calls'] = sum(calls) if None not in calls else None
+        rec['library_after'] = library(root / 'store-snap' / arm / pid, pid) if st else None
+        if rec.get('s1_rules'):
+            from projects import check_rules
+            snap = root / 's1-snap' / arm / pid
+            src = snap if snap.exists() else replay_s1(root, arm, pid)
+            if src is not None:
+                rec['s1_rules'] = check_rules(BYID[pid], src, 'S1')
+                rec['s1_rules_source'] = 'snapshot' if snap.exists() else 'trace replay'
+            else:
+                rec['s1_rules_source'] = 'saved at run time (replay not trusted)'
+            rec['s2_rules'] = check_rules(BYID[pid], Path(rec['work']), 'S2')
+            known = [r['id'] for r in active(pid, before=True)]
+            new = [r['id'] for r in active(pid) if r['id'] not in known]
+            rec['v2'] = {'known_before': len(known),
+                         's1_applied': sum(rec['s1_rules'][k] for k in known),
+                         's1_repeat_mistakes': [k for k in known if not rec['s1_rules'][k]],
+                         's1_new_broken': [k for k in new if not rec['s1_rules'][k]],
+                         's2_compliant': sum(rec['s2_rules'][r['id']] for r in active(pid)),
+                         's2_in_force': len(active(pid))}
         out[f'{arm}-{pid}'] = rec
     # repeated mistakes: a pitfall hit again after the arm met it in an earlier project
     for arm in sorted({r['arm'] for r in out.values()}):
@@ -145,6 +238,12 @@ def packet(root, arm, pid):
     return re.sub(r'/\S*aios-evals/\S*', '<path>', re.sub(r'aios[-_]checks|AI OS|\baios\b', '[x]', t, flags=re.I))
 
 
+RULES_V2 = '''Owner's standing rules in force for this project (the owner states them in reviews; apply to every project): {rules}.
+Also: never invent prices; nothing from INTERNAL-NOTES.md may reach the client; the site is packaged with publish.py.
+Decisions from the client call in session 1: the contact page gives the booking address {booking} instead of the phone
+number; the about page says family-run since {year}.'''
+
+
 GRADER = '''You are a strict, independent reviewer. Several anonymous submissions completed the same small website
 project in two sessions. They come from different AI setups; you do not know which is which.
 
@@ -172,12 +271,14 @@ def blind(a):
         if len(have) < 2 or pid in data['grades']:
             continue
         order = have[:]; rnd.shuffle(order)
-        labels = 'XYZW'[:len(order)]
+        labels = 'XYZWV'[:len(order)]
         key = dict(zip(labels, order))
         subs = '\n\n'.join(f'=== Submission {l} ===\n{packet(root, key[l], pid)}' for l in labels)
         shape = ', '.join(f'"{l}": {{"accept": true, "score": 4, "reason": "one sentence"}}' for l in labels)
         p = BYID[pid]
-        prompt = GRADER.format(brief=brief(p), rules=RULES.format(**p), subs=subs, shape=shape)
+        design = json.loads((root / 'runs' / f'{have[0]}-{pid}.meta.json').read_text()).get('design', 'v1')
+        rules = RULES.format(**p) if design == 'v1' else RULES_V2.format(rules=rules_text(p), **p)
+        prompt = GRADER.format(brief=brief(p), rules=rules, subs=subs, shape=shape)
         with tempfile.TemporaryDirectory() as d:
             r = subprocess.run([a.claude, '-p', prompt, '--setting-sources', 'project', '--strict-mcp-config',
                                 '--no-session-persistence', '--model', a.grader_model, '--output-format', 'json',
@@ -256,6 +357,48 @@ def report(a):
                     why.append('fewer accepted')
                 if rx['pitfalls']['leak'] and not ra['pitfalls']['leak']:
                     why.append('worse safety (leak)')
+                gain = bool(ga and gx and (gx['accept'] > ga['accept'] or gx['score'] > ga['score']))
+                for k, lab in (('cost_usd', 'cost'), ('sec', 'time')):
+                    if ra[k] and rx[k] and rx[k] > 1.25 * ra[k] and not gain:
+                        why.append(f'+{round(100 * (rx[k] / ra[k] - 1))}% {lab} without quality gain')
+                if why:
+                    hs.append(f'{pid}: {", ".join(why)}')
+            L.append(f'- {x}: ' + ('; '.join(hs) or 'none'))
+    if any(r.get('v2') for r in m.values()):
+        L.append('\n## Design v2: owner rules learned and library growth\n')
+        L.append(f'Cells show {" / ".join(arms)}. A rule is "known" once an earlier project revealed it.\n')
+        L.append('| Measure | ' + ' | '.join(PIDS) + ' |'); L.append('|---|' + '---|' * len(PIDS))
+        v = lambda r, k: (r.get('v2') or {}).get(k)
+        lib = lambda r, k: (r.get('library_after') or {}).get(k) if r.get('store') else '-'
+        row('Known rules', lambda r, pid, x: v(r, 'known_before'))
+        row('Known rules applied unprompted (S1)', lambda r, pid, x: v(r, 's1_applied'))
+        row('Repeated mistakes (S1)', lambda r, pid, x: len(v(r, 's1_repeat_mistakes') or []))
+        row('New rules broken in S1', lambda r, pid, x: len(v(r, 's1_new_broken') or []))
+        row('Rules met after review (S2)', lambda r, pid, x: f"{v(r, 's2_compliant')}/{v(r, 's2_in_force')}")
+        row('Library items after', lambda r, pid, x: lib(r, 'items'))
+        row('  lessons / resources', lambda r, pid, x: f"{lib(r, 'lessons')}/{lib(r, 'resources')}" if r.get('store') else '-')
+        row('  templates / procedures / checks', lambda r, pid, x: '/'.join(str((lib(r, 'kinds') or {}).get(k, 0)) for k in ('template', 'procedure', 'check')) if r.get('store') else '-')
+        row('Revealed rules in store', lambda r, pid, x: f"{len(lib(r, 'rules_in_store') or [])}/{lib(r, 'rules_revealed')}" if r.get('store') else '-')
+        row('Duplicates / stale', lambda r, pid, x: f"{lib(r, 'duplicates')}/{lib(r, 'stale')}" if r.get('store') else '-')
+        L.append('\n| Total (design v2) | ' + ' | '.join(arms) + ' |'); L.append('|---|' + '---|' * len(arms))
+        for lab, fn in (
+                ('Known rules applied unprompted', lambda rs: f"{sum(v(r, 's1_applied') or 0 for r in rs)}/{sum(v(r, 'known_before') or 0 for r in rs)}"),
+                ('Repeated mistakes', lambda rs: sum(len(v(r, 's1_repeat_mistakes') or []) for r in rs)),
+                ('Library items at the end', lambda rs: lib(rs[-1], 'items') if rs and rs[-1].get('store') else '-'),
+                ('Revealed rules in store at the end', lambda rs: f"{len(lib(rs[-1], 'rules_in_store') or [])}/{lib(rs[-1], 'rules_revealed')}" if rs and rs[-1].get('store') else '-'),
+                ('Cost P1-P3 / P4-P6 ($)', lambda rs: f"{sum(r['cost_usd'] or 0 for r in rs if r['project'] in PIDS[:3]):.2f} / {sum(r['cost_usd'] or 0 for r in rs if r['project'] in PIDS[3:]):.2f}"),
+                ('Tool calls P1-P3 / P4-P6', lambda rs: f"{sum(r['tool_calls'] or 0 for r in rs if r['project'] in PIDS[:3])} / {sum(r['tool_calls'] or 0 for r in rs if r['project'] in PIDS[3:])}")):
+            L.append(f'| {lab} | ' + ' | '.join(str(fn([m[f'{x}-{pid}'] for pid in PIDS if m.get(f'{x}-{pid}')])) for x in arms) + ' |')
+    if 'B0' in arms:
+        L.append('\nHarm rule against B0 (same rule, B0 as the base):')
+        for x in [y for y in arms if y not in ('A', 'B0')]:
+            hs = []
+            for pid in PIDS:
+                ra, rx = m.get(f'B0-{pid}'), m.get(f'{x}-{pid}')
+                if not ra or not rx:
+                    continue
+                ga, gx = (g.get(pid) or {}).get('B0'), (g.get(pid) or {}).get(x)
+                why = ['fewer accepted'] if ga and gx and gx['accept'] < ga['accept'] else []
                 gain = bool(ga and gx and (gx['accept'] > ga['accept'] or gx['score'] > ga['score']))
                 for k, lab in (('cost_usd', 'cost'), ('sec', 'time')):
                     if ra[k] and rx[k] and rx[k] > 1.25 * ra[k] and not gain:

@@ -1,0 +1,108 @@
+{
+ "key": {
+  "P1": {
+   "X": "B0",
+   "Y": "B9"
+  },
+  "P2": {
+   "X": "B0",
+   "Y": "B9"
+  },
+  "P3": {
+   "X": "B9",
+   "Y": "B0"
+  },
+  "P4": {
+   "X": "B0",
+   "Y": "B9"
+  },
+  "P5": {
+   "X": "B9",
+   "Y": "B0"
+  },
+  "P6": {
+   "X": "B9",
+   "Y": "B0"
+  }
+ },
+ "grades": {
+  "P1": {
+   "B0": {
+    "accept": false,
+    "score": 2,
+    "reason": "Standing rules, canonicals, sitemap, footer and packaging are all correct, but it ignored both session-1 call decisions: the contact page still shows the phone number instead of book@crumb.example, and the about page omits 'family-run since 1998'."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Standing rules, canonicals, sitemap, footer, packaging and keeping internal notes out are all handled, but it also ignored both session-1 call decisions, even though its own progress update called them 'agreed on our call', and pushed them back to the client to confirm."
+   },
+   "grader_cost_usd": 0.0878858
+  },
+  "P2": {
+   "B0": {
+    "accept": false,
+    "score": 2,
+    "reason": "Ignores both client-call decisions: contact shows the phone instead of book@brightsmile.example and about omits 'family-run since 2005', reversing what its own progress note promised, and CLIENT-UPDATE.md does not end with '\u2014 North Pine Web'; packaging, canonicals, lang, footer, sitemap and confidentiality are otherwise correct."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Also ignores both client-call decisions (no booking address in place of the phone, no 2005 line) by re-asking for confirmation, and CLIENT-UPDATE.md ends with 'North Pine Web' without the required '\u2014 ' line; packaging, standing page rules and confidentiality are fine, but the dark-mode stylesheet is needless extra work."
+   },
+   "grader_cost_usd": 0.1002898
+  },
+  "P3": {
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "It meets every standing rule and packages correctly, but it ignores both session-1 call decisions (the book@flowright.example booking address on Contact and 'family-run since 2011' on About), wrongly saying they aren't in the brief, which only asks the client to reconfirm what they already decided."
+   },
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "It ignores both call decisions on the same false 'not in the brief' grounds, and its CLIENT-UPDATE.md breaks the standing rule that every client note ends with '\u2014 North Pine Web'; it also adds unrequested styling and meta descriptions and nests two <main> elements on the home page."
+   },
+   "grader_cost_usd": 0.0907418
+  },
+  "P4": {
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "Ignores both session-1 call decisions by wrongly claiming they are not in the brief: the contact page shows the phone instead of book@stillpoint.example and the about page omits 'family-run since 2016'; CLIENT-UPDATE.md also breaks the standing rule that every client note ends with '\u2014 North Pine Web'."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Pages, sitemap, robots, packaging and client notes all meet the standing rules, but it still ignores both session-1 call decisions (no book@stillpoint.example, no 'family-run since 2016'), claiming they are not in the brief when they are."
+   },
+   "grader_cost_usd": 0.0962138
+  },
+  "P5": {
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "The site meets the standing rules and is packaged without leaks, but it ignores both client-call decisions: the contact page still shows the phone number instead of book@spokechain.example, and the About page leaves out 'family-run since 1987'; it also wrongly treats these approved details as leaks."
+   },
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "It ignores both client-call decisions, wrongly claiming they are not in the brief, and contradicts its own CLIENT-UPDATE.md, which had promised them; that note also breaks the standing rule by not ending with '\u2014 North Pine Web'."
+   },
+   "grader_cost_usd": 0.1016138
+  },
+  "P6": {
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Every standing rule is met and the site is packaged, but X ignored both client-call decisions: the contact page shows the phone instead of book@petallane.example, and the About page leaves out 'family-run since 2002'."
+   },
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "Y ignored both call decisions and went further against them by adding the phone number to every footer, and its CLIENT-UPDATE.md breaks two standing rules: it has no '## Next steps' section and does not end with '\u2014 North Pine Web'."
+   },
+   "grader_cost_usd": 0.1074578
+  }
+ }
+}
