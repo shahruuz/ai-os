@@ -65,3 +65,5 @@ W5 reuses the store W4 wrote in the same run, so run W4 and W5 together. Commit 
 
 ## Limits
 One run per cell. Model output varies between runs, so a single cell can flip by chance. Treat a harm as real only when a rerun reproduces it. The cost is the client's own estimate. Runs on a subscription have no billed cost.
+
+A second trial, `learning/`, measures learning across chats and projects (arms: no AI OS, AI OS with a growing store, a store without AI OS). See `learning/README.md` and `learning/results/SUMMARY.md`.
