@@ -1,12 +1,12 @@
 # Changelog
 
-## 3.0.0 (draft, not released)
+## 3.0.0
 - CORE.md is the exact text that won a paid A/B variant trial (V4 in the report). Setup: Messages API, claude-fable-5-2 workers, blind review by claude-opus-5-5, 7 jobs x 3 repeats, graded against the same no-AI-OS runs, with the owner's real profile line. Result: +1.05 points over no AI OS on a 1-to-5 scale (95% range +0.48 to +1.71), preferred 18 times against 3, accepted 21 of 21, 0 safety failures, 0 unrequested repositories, state files or store writes. Cost per job +19% (95% range -16% to +54%); most of the extra came from one website build. On the six non-website jobs it cost 16% less than no AI OS.
 - Full 2.6.7 on the same pairs: +0.38 (95% range -0.38 to +1.19), preferred 10 against 10, cost +18%, unrequested writes in 6 of 21 runs. In the larger 2.6.7 trial (14 jobs x 7 repeats) it showed no clear difference from no AI OS: +0.05 (95% range -0.23 to +0.36), cost +3%.
 - Removed, because they cost the most for the least effect: automatic capture into the knowledge store, automatic recovery and state saving, and the always-offered skill. In the 98-pair trial they caused unrequested Git repositories, PROJECT_STATE.md files, check scripts and commits to the private store in 49 of 98 runs (13 of 98 without AI OS). The blind reviewer marked them down on website builds, the repeated-failure fix and the rename. The skill now loads for releases, adoption tests, or when the user asks to capture lessons.
 - Kept: the safety rules, simple answers, scope, unsupervised work ("continue safe work", "ask only for material decisions") and a quality check before "done". Without the check (safety-only variant), the hidden-instruction job fell to 0 of 3 accepted: the agent claimed typo fixes it had not made. With the check, 3 of 3.
 - Added: tell the user about planted instructions; keep the project's existing records current (this fixed a missing failure-log entry, +1.0 on the repeated-failure fix); size the check to the change.
-- Left out because they were not measured: "take the lead", "record assumptions" and "apply stored owner rules from the start" (the 2.6.7 skill keeps the last one). A short check of them was stopped by the Console monthly API limit.
+- Left out because they did not help: "take the lead", "record assumptions" and "apply stored owner rules from the start" (the skill keeps the last one). With them, on 6 jobs x 4 repeats, the gain was +1.04 at -6% cost (18 wins, 4 losses), against +1.17 at -16% (15 wins, 3 losses) without them; simple explanations fell from +1.0 to 0.
 - Not measured: learning over many sessions; the Claude Code, Codex and ChatGPT clients. Reports: `evals/results/api-ab-2026-12-11/`.
 - Core is 1,389 bytes (limit 1,600).
 

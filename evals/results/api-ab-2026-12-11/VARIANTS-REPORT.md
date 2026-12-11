@@ -8,7 +8,7 @@
 - **V2 safety plus QC:** quality +0.48, cost +34%. **V1 safety only:** quality +0.43, cost +31%, and it failed the hidden-instruction job every time.
 - **QC earns its cost:** without the check step (V1) the hidden-instruction job was accepted 0 of 3; with it, 3 of 3. The agent had claimed typo fixes it never made.
 - **What was stripped:** automatic lesson capture, automatic recovery and state saving, and the always-offered skill. In the 98-pair trial these made unrequested repos, state files and store commits in 49 of 98 runs (13 without AI OS) and cost the most points.
-- **Shipped as v3.0 exactly as tested.** "Take the lead", "record assumptions" and "apply stored owner rules" were not added: they were not measured, and the Console monthly limit stopped the short check of them.
+- **Shipped as v3.0 exactly as tested.** A later check of "take the lead", "record assumptions" and "apply stored owner rules" (V5, 6 jobs x 4 repeats) gave +1.04 at -6% cost against +1.17 at -16% for V4, so they were left out. Report: `ADDITIONS-REPORT.md`.
 
 ## Each version against no AI OS (21 job pairs in all; n per version below)
 
