@@ -2,9 +2,22 @@
 
 ## Unreleased (not approved for release)
 - New: `evals/`, a repeatable help-or-harm trial that compares AI OS with no AI OS on 14 fixed tasks in fresh Claude Code sessions, with blind review and a harm rule. First results: `evals/results/SUMMARY.md`.
-- Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures. CORE.md is unchanged.
+- Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures.
 - Core: "Write files with file tools, not shell." AI OS often wrote a whole website in one oversized shell command that the client rejected, then wrote it again. This removed the website-build-with-indexing-check harm (W4), judged together with the task that reuses its saved check (W5): +19% cost against +33% before, with all sitemap checks passing. Three core phrases were shortened to stay under 1,600 bytes.
 - Evals: `grade.py` judges a capture task and the task that reuses its store as one pair.
+
+## 2.6.3
+- README: install by hand first, no Python needed. One table shows where CORE.md and the skill go in Claude, ChatGPT, Projects, Claude Code and Codex, with steps to open hidden folders on Mac, Windows and Linux. Notes that ChatGPT Free and Go allow 1,500 characters and CORE.md is about 1,600.
+- README: the updater is now optional and says why to use it. Adds Windows (`py`, `Get-FileHash`) and Linux (`sha256sum`) commands and a table of updater messages.
+- Fixed: on Windows with Python 3.12 or older, `update.py apply` crashed (no `os.fchmod`) and left a temp file in `~/.claude`. It now uses `os.chmod`, and a failed write leaves no temp file.
+- Fixed: on Windows every file reports user id 0, so the updater trusted any symlink. It now trusts no symlink on Windows.
+- Fixed: a CLAUDE.md or AGENTS.md saved with Windows (CRLF) line endings made the next update stop with "Damaged managed block". The updater now works on LF text and writes CRLF back if every line or the AI OS block used it.
+- The updater stops with a clear message on Python older than 3.8.
+- Fixed: the updater rejected the uppercase digest that Windows `Get-FileHash` prints; a missing `--profile` file crashed with a traceback (now "Profile not found"); a failed write on Windows could leave a read-only temp file.
+- README: after a hand install, the message table no longer suggests `--adopt`, which replaces the whole CLAUDE.md and AGENTS.md; it says to remove the hand-copied text and skill instead. Gives terminal commands to create the dot folders, because Finder cannot.
+- Known limits: on Windows with Python 3.11 or older, a directory junction in the path is not refused; a SKILL.md saved with a UTF-8 BOM is reported as changed metadata.
+- CI also runs the tests on Windows (Python 3.8, 3.9, 3.12, 3.13), macOS and Linux (Python 3.10). `.gitattributes` keeps LF line endings on Windows checkouts, so release files hash the same everywhere. Six new regression tests.
+- CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.2, so model behavior is unchanged.
 
 ## 2.6.2
 - Online settings: document the safe manual-paste step and why browser automation is not used (it needs a standing permission that reaches every signed-in site). A personal updater may open all settings pages and text files at once and record only what the owner confirms.
