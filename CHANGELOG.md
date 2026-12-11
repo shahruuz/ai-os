@@ -5,8 +5,9 @@
 - README: the updater is now optional and says why to use it. Adds Windows (`py`, `Get-FileHash`) and Linux (`sha256sum`) commands and a table of updater messages.
 - Fixed: on Windows with Python 3.12 or older, `update.py apply` crashed (no `os.fchmod`) and left a temp file in `~/.claude`. It now uses `os.chmod`, and a failed write leaves no temp file.
 - Fixed: on Windows every file reports user id 0, so the updater trusted any symlink. It now trusts no symlink on Windows.
+- Fixed: a CLAUDE.md or AGENTS.md saved with Windows (CRLF) line endings made the next update stop with "Damaged managed block". The updater now works on LF text and keeps the file's own line endings.
 - The updater stops with a clear message on Python older than 3.8.
-- CI also runs the tests on Windows (Python 3.9, 3.12, 3.13), macOS and Linux (Python 3.10). `.gitattributes` keeps LF line endings on Windows checkouts, so release files hash the same everywhere. Two new regression tests.
+- CI also runs the tests on Windows (Python 3.9, 3.12, 3.13), macOS and Linux (Python 3.10). `.gitattributes` keeps LF line endings on Windows checkouts, so release files hash the same everywhere. Three new regression tests.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.2, so model behavior is unchanged.
 
 ## 2.6.2

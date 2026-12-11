@@ -62,7 +62,10 @@ def plan(a):
     entries=[]
     for p,is_skill in paths:
         p=p.absolute(); outside_git(p.parent); old=read(p)
-        new=render_skill(old,skill,profile['skill'],a.adopt) if is_skill else replace(old,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
+        # Windows editors may save CRLF: work on LF text, then keep the file's own line endings.
+        crlf=old is not None and b'\r\n' in old; text=old.replace(b'\r\n',b'\n') if crlf else old
+        new=render_skill(text,skill,profile['skill'],a.adopt) if is_skill else replace(text,core.rstrip()+'\n'+profile['core'],adopt=a.adopt)
+        if crlf: new=new.replace(b'\n',b'\r\n')
         entries.append({'path':str(p),'old':None if old is None else old.hex(),'new':new.hex()})
     dest.mkdir(mode=0o700,parents=True); data=json.dumps({'release_sha256':a.sha256,'files':entries},indent=2).encode(); (dest/'plan.json').write_bytes(data); os.chmod(dest/'plan.json',0o600)
     for i,e in enumerate(entries):

@@ -45,4 +45,10 @@ class Tests(unittest.TestCase):
         link=mock.Mock(**{'is_symlink.return_value':True,'lstat.return_value':mock.Mock(st_uid=0)})
         with mock.patch.object(update.os,'name','posix'): self.assertFalse(update.linked(link))
         with mock.patch.object(update.os,'name','nt'): self.assertTrue(update.linked(link))
+    def test_crlf_file(self):
+        # A Windows editor saved CLAUDE.md with CRLF after the first install; the next update must still work.
+        f=self.c/'CLAUDE.md'; f.write_bytes(b'Unrelated rule\r\n'); self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph())
+        b=f.read_bytes(); self.assertNotIn(b'\n',b.replace(b'\r\n',b'')); f.write_bytes(b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')+b'Local addition\r\n')
+        self.prof.write_text(json.dumps({'core':'New preference','skill':''})); p=self.p/'next'; self.makeplan(where=p); self.runcli('apply',p,'--plan-sha',self.ph(p))
+        b=f.read_bytes(); self.assertIn(b'Local addition\r\n',b); self.assertIn(b'New preference',b); self.assertNotIn(self.canary.encode(),b); self.assertNotIn(b'\n',b.replace(b'\r\n',b''))
 if __name__=='__main__': unittest.main()
