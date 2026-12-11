@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.1
+- Name when to read aios-checks in the always-loaded core: substantial development, releases, repeated-failure fixes and adoption tests. Codex 0.176 omits skill descriptions from the model's skill list by default (openai/codex#65812), so the skill's own description no longer tells Codex when to use it.
+- Fresh Codex sessions, descriptions omitted: candidate opened the skill on a release task and a repeated-failure task and skipped it on a simple question (3/3 correct); baseline never opened it (1/3). Claude Code with the candidate core: simple question 0 tools; release task used aios-checks.
+- Core is 1,597 bytes (limit 1,600).
+
 ## 2.6.0
 - Require automatic capability-based discovery, applicability and rights checks, and verified knowledge capture for substantial assignments.
 - Expand the existing skill; no additional production dependency or storage layer. Preserve updater and approval boundaries.
