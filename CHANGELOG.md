@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.5
+- New: `VOICE.md`, an optional one-line add-on for voice modes (ChatGPT voice, Claude voice, Dot): after "stop", stay silent until "wake up". It goes in online settings only, not in Claude Code or Codex, so coding sessions do not load it. Not measured by the trials; voice apps may still give a short reply.
+- CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.4, so text and coding behavior is unchanged.
+
 ## 2.6.4
 - New: `evals/`, a repeatable help-or-harm trial that compares AI OS with no AI OS on 14 fixed tasks in fresh Claude Code sessions, with blind review and a harm rule. First results: `evals/results/SUMMARY.md`.
 - Skill: keep effort to the request, and capture only what the task already produced. This removed two of four cost harms found by the trial and cut tool calls by 31% and cost by 11%, with the same accepted results and no safety failures.

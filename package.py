@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib, zipfile, sys
 ROOT=Path(__file__).resolve().parent
-FILES=('README.md','CORE.md','skills/aios-checks/SKILL.md','CHANGELOG.md','LICENSE','update.py','package.py','tests/test_update.py','tests/test_lint.py')
+FILES=('README.md','CORE.md','VOICE.md','skills/aios-checks/SKILL.md','CHANGELOG.md','LICENSE','update.py','package.py','tests/test_update.py','tests/test_lint.py')
 def package(out):
     out=Path(out); out.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(out/'AIOS.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
