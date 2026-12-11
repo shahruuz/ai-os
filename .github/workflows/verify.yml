@@ -1,0 +1,17 @@
+name: Verify public AI OS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 package.py "$RUNNER_TEMP/aios-release"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-candidate
+          path: ${{ runner.temp }}/aios-release/
