@@ -1,9 +1,11 @@
 # Changelog
 
-## 2.6 knowledge-reuse trial candidate
+## 2.6.0
 - Require automatic capability-based discovery, applicability and rights checks, and verified knowledge capture for substantial assignments.
 - Expand the existing skill; no additional production dependency or storage layer. Preserve updater and approval boundaries.
-- No stable release or model-runtime acceptance claimed.
+- Capture prefers the cheapest durable form (a tested script or test beside the lesson) and commits each verified change in Git stores. Found by acceptance testing: the first candidate saved prose only and left changes uncommitted.
+- Added deterministic lint tests: core size budget, skill metadata, no private or secret markers in public files.
+- Fresh-session acceptance results are in the README.
 
 ## 2.5 shared-core trial candidate
 - Recovered v2.5 RC2 shareable core and skill; extracted personal writing preferences and platform routing into a separate private profile.
