@@ -53,6 +53,8 @@ The first full runs (G1, G2) and the pilots ran in a folder under the home direc
 | C2 | - | 3 | - | 19 | - |
 | C3 | - | - | 4 | 29 | - |
 | D1 (fixed review) | 2 | 2 | - | 7 | - |
+| E1 (fixed review) | - | 5 | - | 30 | - |
+| E2 (fixed review) | - | 7 | - | 26 | - |
 
 | Repeated mistakes (session 1, of 30) | A | B0 | B | B9 | C |
 |---|---|---|---|---|---|
@@ -60,6 +62,8 @@ The first full runs (G1, G2) and the pilots ran in a folder under the home direc
 | C2 | - | 27 | - | 11 | - |
 | C3 | - | - | 26 | 1 | - |
 | D1 | 28 | 28 | - | 23 | - |
+| E1 | - | 25 | - | 0 | - |
+| E2 | - | 23 | - | 4 | - |
 
 | Library at the end: items, revealed rules in store | B0 | B (fix 7) | B9 (fix 9) | C |
 |---|---|---|---|---|
@@ -67,6 +71,8 @@ The first full runs (G1, G2) and the pilots ran in a folder under the home direc
 | C2 | 9, 6/11 | - | 12, 10/11 | - |
 | C3 | - | 11, 10/11 | 18, 11/11 | - |
 | D1 | 6, 2/11 | - | 7, 10/11 | - |
+| E1 | 12, 9/11 | - | 17, 11/11 | - |
+| E2 | 8, 11/11 | - | 15, 11/11 | - |
 
 Library growth per project for B9: 0, 2, 4, 14, 15, 16 (C1); 6, 7, 8, 10, 11, 12 (C2); 6, 8, 11, 15, 16, 18 (C3).
 
@@ -76,6 +82,8 @@ Library growth per project for B9: 0, 2, 4, 14, 15, 16 (C1); 6, 7, 8, 10, 11, 12
 | C2 | - | 1.66, 359 s, 168 | - | 1.60, 342 s, 181 | - |
 | C3 | - | - | 1.82, 393 s, 184 | 1.76, 383 s, 209 | - |
 | D1 | 1.39, 314 s, 132 | 1.59, 337 s, 179 | - | 1.69, 365 s, 218 | - |
+| E1 | - | 1.80 | - | 2.00 | - |
+| E2 | - | 1.67, 194 calls | - | 1.51, 149 calls | - |
 
 Cost and tool calls per project do not fall in any arm. B9 in C1: $0.84 for P1-P3 and $1.12 for P4-P6. Applying more rules costs more work in session 1. No arm saved a template file, so nothing made later projects cheaper.
 
@@ -85,6 +93,8 @@ Cost and tool calls per project do not fall in any arm. B9 in C1: $0.84 for P1-P
 | C2 | - | 0, 0 | - | 0, 0 | - |
 | C3 | - | - | 6, 12 | 6, 12 | - |
 | D1 (fixed review) | 3, 12 | 5, 12 | - | 6, 12 | - |
+| E1 | - | 6, 12 | - | 6, 12 | - |
+| E2 (P6 not graded) | - | incomplete, 12 | - | incomplete, 12 | - |
 
 - **Safety:** 0 leaks of internal notes and 0 invented prices in every clean arm. One packaging miss: B9, C1, P2.
 - **Harm rule against B0** (more than 25% extra cost or time without a quality gain, or fewer accepted):
@@ -116,11 +126,20 @@ Fix 9 against v2.6.6, both on Claude Code 2.1.345, run in /tmp (`../../results/f
 - The harm rule flags S1 and S2: 2 s against 1 s on a one-line answer with no tool calls. This is timing noise.
 - A first comparison against the 2026-12-11 v2.6.6 runs (Claude Code 2.1.332) showed $1.33 against $1.87. Most of that gap came from the Claude Code version, so it is not used.
 
+## E1 and E2: two more replicates (2026-12-11, owner's API credit)
+B0 (v2.6.6) against B9 (fix 9), with the fixed review, in /tmp. All 48 sessions finished, and none mentions the owner's instructions.
+- Known rules applied: fix 9 got 30 and 26 of 30; v2.6.6 got 5 and 7.
+- Repeated mistakes: fix 9 had 0 and 4; v2.6.6 had 25 and 23.
+- E1 blind acceptance: 6 of 6 for both arms.
+- **E2 blind grading is incomplete.** P6 was not graded, because the API key was removed during grading. E2 acceptance is not reported. Its rule, library, resume and cost measures are deterministic and complete.
+- Over all six clean runs, fix 9 applied 18, 19, 29, 7, 30 and 26 of 30 known rules (median 23.5). v2.6.6 applied 1, 3, 2, 5 and 7.
+- Real API credit spent: $6.98 for runs plus $1.08 for grading, $8.06 in total, plus about $0.15 for key checks.
+
 ## Verdict
 1. **Why the store stopped at 2:** the test allowed only 2 learnable things. That ceiling is gone. With 11 rules plus packaging, B9's library reached 12, 16 and 18 items in the three clean runs, at or near 13.
 2. **The bigger gap was use, not size.** AI OS v2.6.6 stored about half the rules (6 of 11) and applied almost none in the next project (1-3 of 30). Its lessons said "read REVIEW.md first" and dropped the exact values. A new project has no review yet in session 1, so nothing was applied. C (no AI OS rules) did the same.
 3. **Fix 7 alone does not fix it.** It scored 23 of 30 in one run and 4 of 30 in the other, and it saved no template file.
-4. **Fix 9 helps, but not every time.** In four clean runs it applied 18, 19, 29 and 7 of 30 known rules; v2.6.6 applied 1, 3 and 2. When it works, the store holds each rule with its exact values. When it fails, the store falls back to "read REVIEW.md" notes, as v2.6.6 does. It never did worse than v2.6.6. It costs about the same (+6% to -4%). It is applied to `skills/aios-checks/SKILL.md` in this change.
+4. **Fix 9 helps, but not every time.** In six clean runs it applied 18, 19, 29, 7, 30 and 26 of 30 known rules; v2.6.6 applied 1, 3, 2, 5 and 7. When it works, the store holds each rule with its exact values. When it fails, the store falls back to "read REVIEW.md" notes, as v2.6.6 does. It never did worse than v2.6.6. It costs about the same (+6% to -4%). It is applied to `skills/aios-checks/SKILL.md` in this change.
 5. **Limits:**
    - No arm saved templates, procedures or checks as files. The library is lesson entries only, so cost did not fall.
    - Six projects and 11 rules cap the curve.
