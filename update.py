@@ -6,8 +6,11 @@ from pathlib import Path
 def digest(b): return hashlib.sha256(b).hexdigest()
 def check(ok, message):
     if not ok: raise ValueError(message)
+def linked(x):
+    # Root-owned system links (macOS /var, /tmp, /etc) are trusted; any other symlink is refused.
+    return x.is_symlink() and x.lstat().st_uid != 0
 def read(p):
-    check(not p.is_symlink() and not any(x.is_symlink() for x in p.parents), 'Symlink path: '+str(p))
+    check(not p.is_symlink() and not any(linked(x) for x in p.parents), 'Symlink path: '+str(p))
     if p.exists():
         check(p.is_file() and p.stat().st_nlink == 1, 'Not an ordinary file: '+str(p))
         return p.read_bytes()

@@ -27,6 +27,8 @@ class Tests(unittest.TestCase):
         g=self.p/'repo'; g.mkdir(); (g/'.git').mkdir(); self.runcli('plan',self.z,'--sha256',self.sha,'--directory',g/'plan','--claude-home',self.c,'--codex-home',self.d,'--agents-home',self.a,ok=False)
     def test_symlink(self):
         f=self.c/'CLAUDE.md'; f.unlink(); f.symlink_to(self.prof); self.runcli('plan',self.z,'--sha256',self.sha,'--directory',self.plan,'--claude-home',self.c,'--codex-home',self.d,'--agents-home',self.a,ok=False)
+    def test_symlink_parent(self):
+        real=self.p/'realhome'; real.mkdir(); link=self.p/'linkhome'; link.symlink_to(real); self.runcli('plan',self.z,'--sha256',self.sha,'--directory',self.plan,'--claude-home',link,'--codex-home',self.d,'--agents-home',self.a,ok=False); self.assertFalse(self.plan.exists())
     def test_rollback_drift(self):
         self.makeplan(); self.runcli('apply',self.plan,'--plan-sha',self.ph()); f=self.c/'CLAUDE.md'; f.write_text('Later change'); self.runcli('rollback',self.plan,'--plan-sha',self.ph(),ok=False); self.assertEqual(f.read_text(),'Later change')
 if __name__=='__main__': unittest.main()
