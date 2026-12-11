@@ -44,3 +44,7 @@ Paste: Recover the existing project record, rules, Git state and available evide
 
 ## Evaluate
 Compare the same tasks with and without AI OS. Fix the model, permissions, inputs, criteria and starting state; use fresh sessions and varied order. Record correctness, accepted completions, recovery, rework, human interventions, elapsed time and available token/billed cost. Count failures too; divide total cost by accepted outcomes only if nonzero. Missing metrics remain unknown. Do not infer savings from instruction length.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
