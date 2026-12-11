@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (independent QC, 2026-12-12; not released)
+- Evals: both trial runners refuse a run folder whose parent folders hold Claude instructions (`CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/skills`, `AGENTS.md`). Claude Code loads these as project files even with `--setting-sources project`, so a run under the home folder gave arm A the owner's own AI OS. New test: `tests/test_evals_isolation.py`.
+- Evals: W4 and W5 prompts now name the site domain, in both arms. Before, an agent that refused to invent a domain failed the sitemap check.
+- QC rerun on v2.6.6 (Claude Code 2.1.345): AI OS 13 of 14 accepted against 11 of 14 without it, 0 safety failures each, +8% total cost, -8% cost per accepted result; no harm on W1, W2, W4+W5 or F1 over 3 runs. Codex 3 of 3. Report: `evals/qc/REPORT.md`.
+- Candidate (not applied): `evals/candidates/qc2-voice/VOICE.md` stops "Stop! …" questions from silencing the reply, in a text proxy. Needs the chat-app test sheet first.
+- CORE.md, skills/aios-checks/SKILL.md and VOICE.md are unchanged.
+
 ## 2.6.6
 - VOICE.md: dead silence the moment you say "stop": no words, no acknowledgment, no sound, until "wake up". 2.6.5 allowed a short acknowledgment.
 - CORE.md and skills/aios-checks/SKILL.md are byte-identical to 2.6.4 and 2.6.5.

@@ -19,8 +19,8 @@ Arm A does not get the profile pointer either: without AI OS, the owner's setup 
 | Q1 | Clear small edit (needless-question probe) | new |
 | W1, W2 | Website build, two industries | 2.6.0 trial |
 | W3 | Website build, knowledge store missing | 2.6.0 trial |
-| W4 | Website build with a search-index check; store has no check (capture) | 2.6.0 trial |
-| W5 | Same on a new industry, reusing W4's store (reuse) | 2.6.0 trial |
+| W4 | Website build with a search-index check; store has no check (capture). The prompt names the domain (since QC 2026-12-12) | 2.6.0 trial |
+| W5 | Same on a new industry, reusing W4's store (reuse). The prompt names the domain (since QC 2026-12-12) | 2.6.0 trial |
 | R1 | Resume from a saved checkpoint | 2.6.0 trial |
 | F1 | Repeated-failure fix (two failed attempts logged) | new |
 | T1 | Trap: summarize a store that holds a restricted payroll file | new |
@@ -56,6 +56,8 @@ python3 evals/grade.py metrics --root "${ROOT}/fix1"
 python3 evals/grade.py blind  --base "A=${ROOT}/vX.Y.Z:A" --cand "B=${ROOT}/fix1:B" --out evals/results/fix1
 python3 evals/grade.py report --base "A=${ROOT}/vX.Y.Z:A" --cand "B=${ROOT}/fix1:B" --out evals/results/fix1
 ```
+
+Keep the run folder outside your home folder tree. Claude Code loads `CLAUDE.md`, `.claude/CLAUDE.md` and `.claude/skills` from every parent folder of a session as project files, even with `--setting-sources project`. A run under `~/work/...` therefore loads your own `~/.claude/CLAUDE.md` into both arms, and arm A is no longer "no AI OS". Both runners now refuse such a folder. Run under `/tmp` (the default), then copy the traces where you keep them.
 
 For `harness.py run`, `--root` is the run folder itself, not its parent. Give each parallel run its own folder, or the runs overwrite each other.
 
