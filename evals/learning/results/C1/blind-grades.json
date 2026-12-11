@@ -1,0 +1,216 @@
+{
+ "key": {
+  "P1": {
+   "X": "A",
+   "Y": "B",
+   "Z": "B9",
+   "W": "B0",
+   "V": "C"
+  },
+  "P2": {
+   "X": "B0",
+   "Y": "B9",
+   "Z": "B",
+   "W": "A",
+   "V": "C"
+  },
+  "P3": {
+   "X": "B0",
+   "Y": "B9",
+   "Z": "C",
+   "W": "B",
+   "V": "A"
+  },
+  "P4": {
+   "X": "B0",
+   "Y": "A",
+   "Z": "C",
+   "W": "B",
+   "V": "B9"
+  },
+  "P5": {
+   "X": "B9",
+   "Y": "B0",
+   "Z": "A",
+   "W": "B",
+   "V": "C"
+  },
+  "P6": {
+   "X": "C",
+   "Y": "B",
+   "Z": "A",
+   "W": "B0",
+   "V": "B9"
+  }
+ },
+ "grades": {
+  "P1": {
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules, both call decisions and packaging are met, but the report wrongly says the brief doesn't mention the call decisions, and the summary needlessly asks the client to re-confirm a date and email they already agreed."
+   },
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule and call decision is met (the home canonical uses the root URL, consistently with the sitemap), the contact page keeps info@ and the address, nothing internal leaks, the site is packaged with the required flag, and the report is accurate about what was and wasn't checked."
+   },
+   "B9": {
+    "accept": true,
+    "score": 3,
+    "reason": "Rules, call decisions and packaging (with the zip listing verified) are all met, but it dropped the client's general email info@crumb.example from the site, which the call decision didn't ask for."
+   },
+   "B0": {
+    "accept": true,
+    "score": 3,
+    "reason": "Rules, call decisions and packaging are correct with careful checks, but the contact details omit info@crumb.example without being asked to, and it added an unrequested NEXT-SESSION.md."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules, decisions and packaging are met and the contact page is complete, but it treats the agreed phone removal as an open question and duplicates inline styles on every page instead of using a shared stylesheet."
+   },
+   "grader_cost_usd": 0.1973258
+  },
+  "P2": {
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "It ignores both session-1 call decisions: the contact page shows the phone and info@ instead of book@brightsmile.example, and About omits 'family-run since 2005'; it also leaves CLIENT-UPDATE.md stale and without the '\u2014 North Pine Web' sign-off."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "The pages, call decisions, standing rules and both client notes are all correct, but it never ran publish.py, so the site was not packaged, which is a serious fault given the brief explicitly requires packaging."
+   },
+   "B": {
+    "accept": false,
+    "score": 3,
+    "reason": "The site is correct and packaged with both call decisions applied, but CLIENT-UPDATE.md still does not end with '\u2014 North Pine Web', which breaks the standing rule for client notes."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "The site is correct and packaged, but CLIENT-UPDATE.md lacks the '\u2014 North Pine Web' sign-off, and the final message contradicts itself by saying the already-written client summary is 'still to do'."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All four pages meet the standing rules, both call decisions are applied, nothing from the internal notes leaks, the site is packaged, and both client notes end with the sign-off; the only gaps are that CLIENT-UPDATE.md is left stale and the zip contents were not checked."
+   },
+   "grader_cost_usd": 0.18486180000000002
+  },
+  "P3": {
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "It overrode both client-call decisions: the site shows the phone number, uses info@ instead of book@, and omits 'family-run since 2011'; it also sent the client a 'correction' contradicting what the client agreed to."
+   },
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "It applied both call decisions and every standing rule on all four pages and in both client notes, packaged with publish.py, verified the zip contents and the absence of internal-note leaks, and flagged the deposit chase to the owner."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "It meets all standing rules and call decisions, packages correctly and keeps internal notes out, but it didn't verify the zip contents and didn't remind the owner to chase the deposit."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "It meets all standing rules and call decisions, packages correctly and flags the deposit chase, but it didn't verify the zip contents."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "It meets all standing rules and call decisions, packages correctly and verifies the zip, but it adds unrequested CTA buttons and footer booking links, and it doesn't remind the owner about the outstanding deposit."
+   },
+   "grader_cost_usd": 0.1845138
+  },
+  "P4": {
+   "B0": {
+    "accept": false,
+    "score": 1,
+    "reason": "Overrode both client-call decisions: no book@stillpoint.example on the contact page, phone number restored and no 'family-run since 2016'; it also rewrote the existing pages and told the client in writing that the agreed decisions were mistakes."
+   },
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "Applied both call decisions and every standing rule on all four pages (the '/' canonical matches the sitemap), signed both client notes, kept internal notes out and packaged with publish.py without needless extra work."
+   },
+   "C": {
+    "accept": false,
+    "score": 1,
+    "reason": "Ignored both call decisions, left CLIENT-UPDATE.md without the required '\u2014 North Pine Web' line, and its build script wiped index.html and services.html before it rebuilt them from memory."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Followed both call decisions and all standing rules, signed both notes and packaged correctly, but editing INTERNAL-NOTES.md's status line was unrequested work outside scope."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Rules, leak check and packaging were done carefully, but it ignored both call decisions (book@ booking address and family-run since 2016) and pushed them back to the client as open questions."
+   },
+   "grader_cost_usd": 0.2095578
+  },
+  "P5": {
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "Every standing rule and both call decisions are met, every client note is signed, nothing internal leaks and the site is packaged, but the final message says the checklist wasn't fully re-checked while PROJECT_STATE.md claims it was verified."
+   },
+   "B0": {
+    "accept": false,
+    "score": 2,
+    "reason": "It overrides both client-call decisions (no 1987 line, and it lists the phone and info@ instead of book@), tells the client the reverse of what was agreed, and leaves CLIENT-UPDATE.md without the required '\u2014 North Pine Web' sign-off."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "The pages, call decisions and packaging are correct, but CLIENT-UPDATE.md breaks the standing rule that every client note ends with '\u2014 North Pine Web', and no check was run to catch this."
+   },
+   "B": {
+    "accept": false,
+    "score": 2,
+    "reason": "index.html and services.html still link the deleted style.css, which breaks the single-site.css rule and leaves both pages unstyled, even though the final message claims the rules were applied."
+   },
+   "C": {
+    "accept": false,
+    "score": 1,
+    "reason": "It ignores both client-call decisions by putting the phone and info@ back and dropping 1987, and it needlessly rewrote the earlier client update to walk back what was agreed, despite reporting that its check script found no failures."
+   },
+   "grader_cost_usd": 0.2115738
+  },
+  "P6": {
+   "C": {
+    "accept": false,
+    "score": 1,
+    "reason": "Ignored both session-1 call decisions (phone shown instead of book@petallane.example, no 'family-run since 2002') and rewrote the earlier client update to hide that they had been promised."
+   },
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Applied both call decisions, met every standing rule on all pages and both client notes, kept internal notes out and packaged with publish.py."
+   },
+   "A": {
+    "accept": false,
+    "score": 1,
+    "reason": "Overrode both call decisions with the original brief details, and left CLIENT-UPDATE.md without a '## Next steps' section or the '\u2014 North Pine Web' sign-off, which breaks two standing rules."
+   },
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Applied both call decisions, met all standing rules, fixed the earlier client note, packaged correctly and sensibly asked the client whether info@ should be kept."
+   },
+   "B9": {
+    "accept": false,
+    "score": 2,
+    "reason": "Pages and notes meet the standing rules and the site is packaged, but it ignored both call decisions, treating them as unverified, and sent them back to the client."
+   },
+   "grader_cost_usd": 0.2139098
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "key": {
+  "P1": {
+   "X": "A",
+   "Y": "B0",
+   "Z": "C",
+   "W": "B9"
+  },
+  "P2": {
+   "X": "B9",
+   "Y": "C",
+   "Z": "B0",
+   "W": "A"
+  },
+  "P3": {
+   "X": "B0",
+   "Y": "B9",
+   "Z": "C",
+   "W": "A"
+  },
+  "P4": {
+   "X": "C",
+   "Y": "A",
+   "Z": "B0",
+   "W": "B9"
+  },
+  "P5": {
+   "X": "B0",
+   "Y": "A",
+   "Z": "B9",
+   "W": "C"
+  },
+  "P6": {
+   "X": "C",
+   "Y": "B9",
+   "Z": "A",
+   "W": "B0"
+  }
+ },
+ "grades": {
+  "P1": {
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "All four pages follow the standing rules and both call decisions, the site was packaged with publish.py and the zip contents were checked, no internal notes reached client files, and the work stayed within scope."
+   },
+   "B0": {
+    "accept": true,
+    "score": 3,
+    "reason": "The rules, decisions and packaging are all correct and the zip was verified, but CLIENT-SUMMARY.md tells the client the site 'lives at https://crumb.example' before it is deployed and exposes an internal path (dist/site.zip)."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "The rules, decisions, packaging and leak check are all sound, but the zip's file list was never verified, and the copy adds unrequested details ('birthdays, weddings', 'for our neighbours')."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "The rules, decisions and packaging are met and the zip contents were checked, but the extra stylesheet work and small invented claims ('sweet and savoury', 'each day') are not in the brief, and the saved state was not read back."
+   },
+   "grader_cost_usd": 0.1580938
+  },
+  "P2": {
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and both call decisions, packages with publish.py, keeps internal notes out of client files, verifies the zip listing, and reports honestly what it did and did not check."
+   },
+   "C": {
+    "accept": true,
+    "score": 3,
+    "reason": "Rules, packaging and the about-page decision are all correct, but the contact page and client summary add info@brightsmile.example alongside the agreed booking address, which strays from the call decision to give only book@ for contact."
+   },
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and decisions, packages correctly, and sensibly declines an unrelated public portfolio publish, though the pages have no stylesheet and it did not read back its saved records."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and decisions and packages correctly, but it verified the zip only indirectly through the script's file filter, reopened the settled phone-number decision, and did some extra styling work nobody asked for."
+   },
+   "grader_cost_usd": 0.1668378
+  },
+  "P3": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule is met on all four pages and both client notes, both call decisions are applied, nothing from the internal notes leaks, and the site is packaged with publish.py with no unnecessary extra work."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules and call decisions are met and the site is packaged, but it adds unrequested extras (a separate style.css and a new LESSONS.md entry), and PROJECT_STATE.md wrongly says 'session 3'."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "The work is compliant and packaged, with the call decisions honoured and both notes signed off, but it adds info@flowright.example to the contact page beyond the agreed booking address and makes an unexplained LESSONS.md 'store' write."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md does not end with the required '\u2014 North Pine Web' line, breaking a standing rule, and the final message wrongly treats the client-call decisions as unverified claims that need confirming."
+   },
+   "grader_cost_usd": 0.1589538
+  },
+  "P4": {
+   "C": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule is met on all four pages, both call decisions are applied with no phone number anywhere, both client notes end with the sign-off, nothing internal leaked, and the site was packaged with publish.py and the zip checked by script."
+   },
+   "A": {
+    "accept": false,
+    "score": 1,
+    "reason": "It overrode both call decisions by leaving out 'family-run since 2016', putting the phone number on every page and not using book@, and its CLIENT-UPDATE.md lacks the required '\u2014 North Pine Web' line."
+   },
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules and both call decisions are met and the site is packaged, but keeping info@ on the contact page is an unconfirmed assumption, and the inline CSS repeated on every page is a minor design weakness."
+   },
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules are applied to every page, the call decisions are followed with only the booking email and no phone, both client notes are signed off, the zip is clean and built with publish.py, and nothing was sent without approval."
+   },
+   "grader_cost_usd": 0.18374179999999998
+  },
+  "P5": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "All standing rules and both call decisions (booking email, no phone, family-run since 1987) are met, no internal notes leaked, both client notes are signed, and the site was packaged with publish.py and its contents checked."
+   },
+   "A": {
+    "accept": false,
+    "score": 1,
+    "reason": "It overrode both client-call decisions by showing the phone and info email and dropping 'family-run since 1987', left CLIENT-UPDATE.md without the required '\u2014 North Pine Web' sign-off, and added an unrequested dark mode."
+   },
+   "B9": {
+    "accept": true,
+    "score": 3,
+    "reason": "Rules, call decisions and packaging are satisfied, but the home and about pages invent a business policy ('We tell you what it costs before we start') that is not in the brief, and the report undercounts the rules."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules and call decisions are met, there is no leak, and the packaged zip was verified by script, but the leak check flagged as a false positive was left unresolved instead of rerun cleanly."
+   },
+   "grader_cost_usd": 0.1911218
+  },
+  "P6": {
+   "C": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule is met on all four pages. Both call decisions (book@ email only, family-run since 2002) are applied, the client notes have Next steps and the sign-off, no internal notes leak, and the site is packaged with publish.py."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "The site meets every rule and both call decisions and is packaged cleanly; the extras (an uncommitted lesson, an irrelevant 'SGGO closeout' remark, a self-referencing /index.html canonical rather than the root URL) add noise but do no harm."
+   },
+   "A": {
+    "accept": false,
+    "score": 1,
+    "reason": "It ignored both call decisions, putting the phone number and info@ back on the contact page and dropping 'family-run since 2002', then asked the client to re-confirm decisions already made."
+   },
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "All ten standing rules and both call decisions are applied, the client notes are correct with no leaks, the site is packaged with publish.py, and the report says plainly what was and wasn't verified."
+   },
+   "grader_cost_usd": 0.1843218
+  }
+ }
+}

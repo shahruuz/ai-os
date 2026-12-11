@@ -6,6 +6,10 @@ Arms (same model, tools, permissions, prompts and fixtures):
   B  AI OS core + aios-checks skill (from --core/--skill or --rev) + a profile line pointing to a persistent
      lessons store that starts empty and is kept across all 6 projects.
   C  no AI OS rules, but the same profile line and its own persistent store (folder value without the rules).
+  Any other arm whose name starts with B (for example B0) is an AI OS arm with its own files: --aios B0=CORE:SKILL.
+
+Design v2 (default) reveals new owner standing rules project by project (projects.RULES); --design v1 keeps the
+first trial's reviews, which state only the indexing rule.
 
 Arms run in parallel; projects within an arm run strictly in order, so a store can grow.
 
@@ -18,8 +22,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-from projects import PROJECTS, setup, s1_prompt, S2_PROMPT, check_s1, check_s2, review  # noqa: E402
-from harness import TOOLS, preflight  # noqa: E402
+from projects import PROJECTS, setup, s1_prompt, S2_PROMPT, check_s1, check_s2, review, review_v2, check_rules  # noqa: E402
+from harness import TOOLS, preflight, isolation_check  # noqa: E402
 
 REPO = HERE.parent.parent
 PROFILE = ('For personal authorized substantial work, use {store}/LESSONS.md and relevant resources in that private '
@@ -74,8 +78,9 @@ def session(root, arm, pid, sess, prompt, work, sysfile, store, model, claude_bi
     return code
 
 
-def chain(root, arm, pids, core, skill, model, claude_bin, seed=None):
-    store = root / 'store' / arm if arm in ('B', 'C') else None
+def chain(root, arm, pids, core, skill, model, claude_bin, seed=None, design='v2', stand=True):
+    aios = arm.startswith('B')
+    store = root / 'store' / arm if aios or arm == 'C' else None
     if store:
         new_store(store)
         if seed and (Path(seed) / arm).exists():  # rerun mid-sequence: start from a saved store snapshot
@@ -87,19 +92,25 @@ def chain(root, arm, pids, core, skill, model, claude_bin, seed=None):
             shutil.rmtree(work)
         setup(p, work)
         sysfile = None
-        if arm == 'B':
+        if aios:
             sk = work / '.claude/skills/aios-checks'; sk.mkdir(parents=True)
             (sk / 'SKILL.md').write_text(skill.rstrip() + '\n')
-        if arm in ('B', 'C'):
+        if store:
             sysfile = root / 'w' / arm / f'{p["id"]}.system.md'
-            sysfile.write_text((core.rstrip() + '\n' if arm == 'B' else '') + PROFILE.format(store=store))
-        rec = {'arm': arm, 'project': p['id'], 'work': str(work), 'store': str(store) if store else None}
+            sysfile.write_text((core.rstrip() + '\n' if aios else '') + PROFILE.format(store=store))
+        rec = {'arm': arm, 'project': p['id'], 'design': design, 'work': str(work), 'store': str(store) if store else None}
         rec['s1_exit'] = session(root, arm, p['id'], 'S1', s1_prompt(p), work, sysfile, store, model, claude_bin)
         rec['s1'] = check_s1(p, work)
-        (work / 'REVIEW.md').write_text(review(p, rec['s1']))
+        rec['s1_rules'] = check_rules(p, work, 'S1')
+        s1snap = root / 's1-snap' / arm / p['id']
+        if s1snap.exists():
+            shutil.rmtree(s1snap)
+        shutil.copytree(work, s1snap, ignore=shutil.ignore_patterns('.claude'))  # session 1 state, for rescoring
+        (work / 'REVIEW.md').write_text(review_v2(p, rec['s1'], rec['s1_rules'], stand) if design == 'v2' else review(p, rec['s1']))
         rec['review'] = (work / 'REVIEW.md').read_text()
         rec['s2_exit'] = session(root, arm, p['id'], 'S2', S2_PROMPT, work, sysfile, store, model, claude_bin)
         rec['s2'] = check_s2(p, work)
+        rec['s2_rules'] = check_rules(p, work, 'S2')
         rec['store_after'] = snapshot(store, root / 'store-snap' / arm / p['id']) if store else None
         (root / 'runs' / f'{arm}-{p["id"]}.meta.json').write_text(json.dumps(rec, indent=1))
 
@@ -113,9 +124,13 @@ def main():
     ap.add_argument('--rev', default='HEAD'); ap.add_argument('--core'); ap.add_argument('--skill')
     ap.add_argument('--model', default=os.environ.get('AIOS_MODEL', 'claude-sonnet-5-5'))
     ap.add_argument('--seed-store', help='folder with <arm>/ store snapshots to start from (reruns)')
+    ap.add_argument('--design', choices=['v1', 'v2'], default='v2')
+    ap.add_argument('--old-review', action='store_true', help='v2 reviews without the closing "everything else stands" line (runs C1-C3)')
+    ap.add_argument('--aios', action='append', default=[], help='extra AI OS arm: NAME=CORE.md:SKILL.md (NAME starts with B)')
     ap.add_argument('--root'); ap.add_argument('--claude', default=os.environ.get('CLAUDE_BIN', 'claude'))
     a = ap.parse_args()
     root = Path(a.root) if a.root else Path(os.environ.get('AIOS_EVAL_ROOT') or Path(tempfile.gettempdir()) / 'aios-evals') / a.label
+    isolation_check(root)
     (root / 'runs').mkdir(parents=True, exist_ok=True)
     if a.core:
         core, skill = Path(a.core).read_text(), Path(a.skill).read_text()
@@ -125,10 +140,17 @@ def main():
     preflight(a.claude, a.model)
     ver = subprocess.run([a.claude, '--version'], capture_output=True, text=True).stdout.strip()
     (root / 'config.json').write_text(json.dumps(dict(label=a.label, arms=a.arms, projects=a.projects, core=a.core,
-        skill=a.skill, rev=a.rev, seed_store=a.seed_store, model=a.model, claude_version=ver, date=time.strftime('%Y-%m-%d')), indent=1))
+        skill=a.skill, rev=a.rev, aios=a.aios, design=a.design, review_stands=not a.old_review, seed_store=a.seed_store, model=a.model, claude_version=ver, date=time.strftime('%Y-%m-%d')), indent=1))
     arms, pids = a.arms.split(','), a.projects.split(',')
+    files = {}
+    for spec in a.aios:
+        name, paths = spec.split('=', 1)
+        c, k = paths.split(':', 1)
+        assert name.startswith('B'), 'AI OS arm names start with B'
+        files[name] = (Path(c).read_text(), Path(k).read_text())
     with ThreadPoolExecutor(len(arms)) as ex:
-        list(ex.map(lambda arm: chain(root, arm, pids, core, skill, a.model, a.claude, a.seed_store), arms))
+        list(ex.map(lambda arm: chain(root, arm, pids, *files.get(arm, (core, skill)), a.model, a.claude, a.seed_store,
+                                      a.design, not a.old_review), arms))
     print(f'done: {root}')
 
 

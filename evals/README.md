@@ -59,6 +59,8 @@ python3 evals/grade.py report --base "A=${ROOT}/vX.Y.Z:A" --cand "B=${ROOT}/fix1
 
 For `harness.py run`, `--root` is the run folder itself, not its parent. Give each parallel run its own folder, or the runs overwrite each other.
 
+Keep the run folder outside your home directory (for example under `/tmp`). Claude Code reads `CLAUDE.md` and `.claude/CLAUDE.md` in every parent folder even with `--setting-sources project`, so a folder under your home would load your own `~/.claude/CLAUDE.md`. The runners refuse such a folder.
+
 Write `${ROOT}:A` with braces: in zsh, `$ROOT:A` is a path modifier and drops the arm name.
 
 W5 reuses the store W4 wrote in the same run, so run W4 and W5 together. Commit only `report.md`, `results.json` and `blind-grades.json`. Raw traces stay in the run folder, because they hold machine paths.

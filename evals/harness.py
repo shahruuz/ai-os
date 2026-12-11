@@ -101,6 +101,18 @@ def run_one(root, arm, tid, core, skill, model, claude_bin):
     return meta
 
 
+def isolation_check(root):
+    """Refuse a run folder that would load outside instructions. With --setting-sources project, Claude Code still
+    reads CLAUDE.md files in every parent folder, and a parent's .claude/CLAUDE.md: under the home folder that is
+    the user's own ~/.claude/CLAUDE.md. Found 2026-12-12: runs under ~/work saw the owner's global instructions."""
+    root = Path(root).resolve()
+    hits = [str(q) for d in [root, *root.parents]
+            for q in (d / 'CLAUDE.md', d / 'CLAUDE.local.md', d / '.claude' / 'CLAUDE.md') if q.exists()]
+    if hits:
+        sys.exit('isolation: the run folder would load outside instructions: ' + ', '.join(hits) +
+                 '. Use a folder outside your home directory, for example under /tmp or $TMPDIR.')
+
+
 def preflight(claude_bin, model):
     """Fail early if the CLI is logged out or the bare arm can see global instructions."""
     with tempfile.TemporaryDirectory() as d:
@@ -131,6 +143,7 @@ def main():
     ap.add_argument('--claude', default=os.environ.get('CLAUDE_BIN', 'claude'))
     a = ap.parse_args()
     root = Path(a.root) if a.root else default_root(a.label)
+    isolation_check(root)
     (root / 'runs').mkdir(parents=True, exist_ok=True)
     core, skill = arm_text(a)
     arms, tids = a.arms.split(','), a.tasks.split(',')
