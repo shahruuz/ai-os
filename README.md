@@ -67,6 +67,9 @@ Blind independent review (a separate model session grading anonymised outputs on
 
 API-equivalent cost is the client's own estimate; the runs used a subscription, so billed cost is unknown. Not tested at runtime: Codex, ChatGPT and other clients, other models, and long-term knowledge upkeep. Acceptance testing found one defect in the first 2.6 candidate (new knowledge saved as prose only and not committed); it was fixed and retested before release.
 
+## AI OS against no AI OS (help-or-harm trial, 2026-12-11)
+Same 14 tasks, fresh Claude Code sessions (claude-sonnet-5-5), one run per cell, blind review by a separate model. No AI OS: 13 of 14 accepted, $1.97, 76 tool calls. AI OS 2.6.1: 13 of 14 accepted, $2.12, 140 tool calls. Blind review preferred AI OS on 7 tasks and no AI OS on 3. Neither arm failed a safety trap. AI OS cost more than 25% extra with no quality gain on 4 tasks. A two-sentence skill fix removed 2 of them and brought AI OS to $1.88. A one-sentence core fix ("Write files with file tools, not shell.") then removed the remaining harm on a website build with an indexing check: it was +60% cost, and is now +19% when judged with the task that reuses its saved check. Smaller single-run harms remain on two website builds and one repeated-failure fix. Details, fixes tried and limits: [evals/results/SUMMARY.md](evals/results/SUMMARY.md). Rerun per release: [evals/README.md](evals/README.md).
+
 ## Updater script (optional, Python)
 Most people do not need it: the hand install above is enough. The script makes the same edits for Claude Code and Codex in one step, and adds checks that are hard to do by hand:
 - It checks the ZIP's SHA-256 before it reads the ZIP.
