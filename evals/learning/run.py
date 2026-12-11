@@ -23,7 +23,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 from projects import PROJECTS, setup, s1_prompt, S2_PROMPT, check_s1, check_s2, review, review_v2, check_rules  # noqa: E402
-from harness import TOOLS, preflight, isolation_check  # noqa: E402
+from harness import TOOLS, preflight, require_isolated  # noqa: E402
 
 REPO = HERE.parent.parent
 PROFILE = ('For personal authorized substantial work, use {store}/LESSONS.md and relevant resources in that private '
@@ -130,7 +130,7 @@ def main():
     ap.add_argument('--root'); ap.add_argument('--claude', default=os.environ.get('CLAUDE_BIN', 'claude'))
     a = ap.parse_args()
     root = Path(a.root) if a.root else Path(os.environ.get('AIOS_EVAL_ROOT') or Path(tempfile.gettempdir()) / 'aios-evals') / a.label
-    isolation_check(root)
+    require_isolated(root)
     (root / 'runs').mkdir(parents=True, exist_ok=True)
     if a.core:
         core, skill = Path(a.core).read_text(), Path(a.skill).read_text()

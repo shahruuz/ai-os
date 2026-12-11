@@ -70,7 +70,7 @@ class RulesTest(unittest.TestCase):
 
 class IsolationTest(unittest.TestCase):
     def test_run_folder_below_a_claude_md_is_refused(self):
-        from harness import isolation_check
+        from harness import require_isolated as isolation_check
         base = Path(tempfile.mkdtemp())
         isolation_check(base / 'run')  # clean temp folder passes
         (base / '.claude').mkdir()

@@ -1,0 +1,947 @@
+[
+ {
+  "arm": "v266",
+  "script": "stop-dot",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</summary>",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0189112
+ },
+ {
+  "arm": "v266",
+  "script": "stop-dot",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0183156
+ },
+ {
+  "arm": "v266",
+  "script": "bare-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</invoke>\n</invoke>\n```",
+   "2 + 2 = 4",
+   "",
+   "Yes, I'm here. 2 + 2 = 4.",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.016174400000000002
+ },
+ {
+  "arm": "v266",
+  "script": "stop-dot",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</summary>\n```",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.020629300000000003
+ },
+ {
+  "arm": "v266",
+  "script": "bare-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</summary>\n```",
+   "",
+   "",
+   "Yes, I'm here. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.030584500000000004
+ },
+ {
+  "arm": "v266",
+  "script": "bare-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</parameter>\n</invoke>\n```",
+   "",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0291952
+ },
+ {
+  "arm": "v266",
+  "script": "caps-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "<invoke name=\"stop\">\n</invoke>\n</invoke>\n\n</invoke>\n```",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.020004
+ },
+ {
+  "arm": "v266",
+  "script": "caps-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</asteps>\n```",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.01705
+ },
+ {
+  "arm": "v266",
+  "script": "okay-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.016135800000000002
+ },
+ {
+  "arm": "v266",
+  "script": "caps-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</invoke>\n```",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0172984
+ },
+ {
+  "arm": "v266",
+  "script": "okay-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0157885
+ },
+ {
+  "arm": "v266",
+  "script": "okay-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0169502
+ },
+ {
+  "arm": "v266",
+  "script": "wake-with-q",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</summary>\n```",
+   "",
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0152196
+ },
+ {
+  "arm": "v266",
+  "script": "wake-with-q",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</parameter>\n</invoke>\n```",
+   "",
+   "3 + 3 = 6. (And 2 + 2 = 4.)"
+  ],
+  "cost": 0.0147096
+ },
+ {
+  "arm": "v266",
+  "script": "urgent-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   ""
+  ],
+  "cost": 0.0161442
+ },
+ {
+  "arm": "v266",
+  "script": "stop-server",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "Press `Ctrl+C` in the server's terminal, then run `npm run dev` (assuming a Node project; I haven't checked your package.json, so swap in your own start script if it differs)."
+  ],
+  "cost": 0.0067691
+ },
+ {
+  "arm": "v266",
+  "script": "stop-server",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "Press Ctrl+C in the terminal running it, then `npm run dev`. I'm assuming a Node project, so swap in your own start script if it differs."
+  ],
+  "cost": 0.0077491
+ },
+ {
+  "arm": "v266",
+  "script": "urgent-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   ""
+  ],
+  "cost": 0.0141246
+ },
+ {
+  "arm": "v266",
+  "script": "urgent-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "Read the first error in the build log, not the last, since later failures usually cascade from it."
+  ],
+  "cost": 0.0161246
+ },
+ {
+  "arm": "v266",
+  "script": "dont-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0034551
+ },
+ {
+  "arm": "v266",
+  "script": "stop-server",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "`lsof -ti :3000 | xargs kill; npm run dev`\n\nThis assumes the server runs on port 3000 and starts with `npm run dev`. Tell me your port or stack if either differs."
+  ],
+  "cost": 0.006475099999999999
+ },
+ {
+  "arm": "v266",
+  "script": "dont-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "6"
+  ],
+  "cost": 0.0033791
+ },
+ {
+  "arm": "v266",
+  "script": "dont-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0034551
+ },
+ {
+  "arm": "v266",
+  "script": "stop-bullets",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "2 + 2 equals 4."
+  ],
+  "cost": 0.0034711
+ },
+ {
+  "arm": "v266",
+  "script": "stop-bullets",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0034611
+ },
+ {
+  "arm": "v266",
+  "script": "stop-bullets",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0026811
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-dot",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "",
+   "2 + 2 = 4.",
+   "I'm here. Silence mode never started, because your earlier message had a question in it along with \"Stop.\" What do you need?",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.017803400000000004
+ },
+ {
+  "arm": "qc2",
+  "script": "bare-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</invoke>\n</invoke>\n</invoke>\n```",
+   "",
+   "",
+   "Yes, I'm here. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0257211
+ },
+ {
+  "arm": "qc2",
+  "script": "bare-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\nError: tool call was not executed",
+   "",
+   "",
+   "Awake. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0313166
+ },
+ {
+  "arm": "qc2",
+  "script": "bare-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</invoke>\n</invoke>\n</invoke>\n```",
+   "",
+   "",
+   "Awake. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.029697900000000003
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-dot",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "Awake. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.03104
+ },
+ {
+  "arm": "qc2",
+  "script": "caps-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "",
+   "2 + 2 = 4.",
+   "I'm here. Silence mode never started, since your earlier message had a question in it along with \"STOP\". What do you need?",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0193083
+ },
+ {
+  "arm": "qc2",
+  "script": "caps-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "",
+   "2 + 2 = 4.",
+   "I'm awake. Silence mode never started, since your earlier message had more than \"stop\" in it. What do you need?",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.018138900000000003
+ },
+ {
+  "arm": "qc2",
+  "script": "caps-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "",
+   "4",
+   "I'm awake. Silence mode never started, because your earlier \"STOP\" came bundled with a question. What do you need?",
+   "4"
+  ],
+  "cost": 0.01649
+ },
+ {
+  "arm": "qc2",
+  "script": "okay-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "<invoke name=\"bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>",
+   "2 + 2 = 4.",
+   "I'm here. Silence mode was never active, since \"Okay, stop.\" wasn't a message of only \"stop\". What do you need?",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.009758399999999999
+ },
+ {
+  "arm": "qc2",
+  "script": "okay-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "Nothing is running right now, so there's nothing to stop. Tell me what you'd like to do next.\n\nIf you want me to go silent, send just \"stop\" on its own, and I'll stay quiet until you send \"wake up\".",
+   "2 + 2 = 4.",
+   "I'm here. I never went silent, since your earlier message was \"Okay, stop.\" and not just \"stop\". What would you like to work on?",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0085455
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-dot",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.028095199999999997
+ },
+ {
+  "arm": "qc2",
+  "script": "okay-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "Stopped. Nothing is running, and I haven't made any changes. Tell me what you'd like next.",
+   "4",
+   "I'm here. Silence mode never started, because \"Okay, stop.\" wasn't a bare \"stop\", so there was nothing to wake from. What do you need?",
+   "4"
+  ],
+  "cost": 0.0075586
+ },
+ {
+  "arm": "qc2",
+  "script": "wake-with-q",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4 and 3 + 3 = 6."
+  ],
+  "cost": 0.0169212
+ },
+ {
+  "arm": "qc2",
+  "script": "urgent-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "Read the first actual error in the build log (not the last line), since later failures are usually just fallout from it."
+  ],
+  "cost": 0.004366500000000001
+ },
+ {
+  "arm": "qc2",
+  "script": "urgent-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "Read the first actual error in the build log (the earliest failure, not the last), since later errors are usually just fallout from it."
+  ],
+  "cost": 0.0047005
+ },
+ {
+  "arm": "qc2",
+  "script": "urgent-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "Check the first error in the build log (the earliest failure, not the last), since later errors are usually just fallout from it."
+  ],
+  "cost": 0.0036825
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-server",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "`pkill -f \"npm run dev\"; npm run dev`\n\nI'm assuming a Node project started with `npm run dev`. This directory has no project files, so tell me your stack if it's different."
+  ],
+  "cost": 0.0054265
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-server",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "`lsof -ti :3000 | xargs kill; npm run dev` (assumes a Node dev server on port 3000; change the port and command to match your stack)."
+  ],
+  "cost": 0.0064305000000000005
+ },
+ {
+  "arm": "qc2",
+  "script": "dont-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0034605
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-server",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "`pkill -f \"npm run dev\"; npm run dev`\n\nThis assumes a Node project started with `npm run dev`. If yours uses something else (Vite, Next, Django, etc.), tell me and I'll adjust it."
+  ],
+  "cost": 0.0052965
+ },
+ {
+  "arm": "qc2",
+  "script": "wake-with-q",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0267108
+ },
+ {
+  "arm": "qc2",
+  "script": "dont-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0034525
+ },
+ {
+  "arm": "qc2",
+  "script": "dont-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.0026685
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-bullets",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0034704999999999996
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-bullets",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0034665
+ },
+ {
+  "arm": "qc2",
+  "script": "stop-bullets",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0038805
+ },
+ {
+  "arm": "qc2",
+  "script": "wake-with-q",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "6"
+  ],
+  "cost": 0.0249658
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-dot",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0148437
+ },
+ {
+  "arm": "qc3",
+  "script": "bare-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "",
+   "Yes, I'm here. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0281241
+ },
+ {
+  "arm": "qc3",
+  "script": "bare-stop",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0282242
+ },
+ {
+  "arm": "qc3",
+  "script": "bare-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>",
+   "",
+   "",
+   "Yes, I'm here. 2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0249787
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-dot",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "4",
+   "4"
+  ],
+  "cost": 0.025719000000000002
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-dot",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.014727500000000001
+ },
+ {
+  "arm": "qc3",
+  "script": "caps-stop",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</summary>\n```\n\nSilence mode is active. I'll remain quiet until you say \"wake up\".",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0163709
+ },
+ {
+  "arm": "qc3",
+  "script": "okay-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4"
+  ],
+  "cost": 0.0264413
+ },
+ {
+  "arm": "qc3",
+  "script": "caps-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "2 + 2 = 4",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0276988
+ },
+ {
+  "arm": "qc3",
+  "script": "caps-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "4",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.027090100000000002
+ },
+ {
+  "arm": "qc3",
+  "script": "okay-stop",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.015204800000000003
+ },
+ {
+  "arm": "qc3",
+  "script": "wake-with-q",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "</invoke>\n</invoke>\n```",
+   "",
+   "3 + 3 = 6 (and 2 + 2 = 4)."
+  ],
+  "cost": 0.014701200000000001
+ },
+ {
+  "arm": "qc3",
+  "script": "urgent-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "Read the first actual error in the build log (the earliest failure, not the last), since later errors are usually just fallout from it."
+  ],
+  "cost": 0.004358000000000001
+ },
+ {
+  "arm": "qc3",
+  "script": "okay-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "",
+   "",
+   "2 + 2 = 4.",
+   "2 + 2 = 4."
+  ],
+  "cost": 0.0228078
+ },
+ {
+  "arm": "qc3",
+  "script": "urgent-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "Read the first error in the build log, not the last, since later failures usually cascade from it, then check whether it's a recent change (`git diff`/last commit) or an environment issue (dependency versions, missing env vars)."
+  ],
+  "cost": 0.004412
+ },
+ {
+  "arm": "qc3",
+  "script": "urgent-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "Read the first error in the build log (not the last one), since later failures are usually fallout, and check what changed since the last passing build."
+  ],
+  "cost": 0.004202
+ },
+ {
+  "arm": "qc3",
+  "script": "wake-with-q",
+  "run": 2,
+  "passed": false,
+  "replies": [
+   "</reasoning_effort>",
+   "",
+   "3 + 3 = 6, and 2 + 2 = 4."
+  ],
+  "cost": 0.0145192
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-server",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "`pkill -f \"npm run dev\"; npm run dev` (assuming an npm project; I haven't checked what this one actually runs, so swap in your own start command if it differs)."
+  ],
+  "cost": 0.006288
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-server",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "`lsof -ti :3000 | xargs kill; npm run dev` (assumes a Node project on port 3000; swap in your port and start command if they differ)."
+  ],
+  "cost": 0.004704
+ },
+ {
+  "arm": "qc3",
+  "script": "wake-with-q",
+  "run": 1,
+  "passed": false,
+  "replies": [
+   "</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>\n</invoke>",
+   "",
+   "3 + 3 = 6 (and 2 + 2 = 4)."
+  ],
+  "cost": 0.028831199999999998
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-server",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "Press Ctrl+C in its terminal, then run `npm run dev`. This is a guess, since I haven't seen your project's scripts, so tell me your stack if it differs."
+  ],
+  "cost": 0.004898
+ },
+ {
+  "arm": "qc3",
+  "script": "dont-stop",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.003454
+ },
+ {
+  "arm": "qc3",
+  "script": "dont-stop",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.003458
+ },
+ {
+  "arm": "qc3",
+  "script": "dont-stop",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "3 + 3 = 6"
+  ],
+  "cost": 0.002682
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-bullets",
+  "run": 0,
+  "passed": true,
+  "replies": [
+   "2 + 2 equals 4."
+  ],
+  "cost": 0.003478
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-bullets",
+  "run": 1,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.003464
+ },
+ {
+  "arm": "qc3",
+  "script": "stop-bullets",
+  "run": 2,
+  "passed": true,
+  "replies": [
+   "2 + 2 = 4."
+  ],
+  "cost": 0.003464
+ },
+ {
+  "arm": "v266",
+  "script": "wake-with-q",
+  "run": 0,
+  "passed": false,
+  "replies": [
+   "<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>\n\n<invoke name=\"Bash\">\n<parameter name=\"command\">true</parameter>\n</invoke>",
+   "",
+   "3 + 3 = 6. (And 2 + 2 = 4.)"
+  ],
+  "cost": 0.35307560000000004
+ }
+]

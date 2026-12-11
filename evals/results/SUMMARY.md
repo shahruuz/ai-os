@@ -97,3 +97,6 @@ Cost of this follow-up: $7.54 for 48 runs plus $2.18 for blind review = **$9.72*
 - The blind reviewer is noisy as well. The same A output for R1 was accepted in two grading passes and rejected in one. A's W4 output scored 5 in two passes and 4 in two.
 - Treat any single-cell difference under about 30% as noise. Only the W4 harm reproduced in every run.
 - Codex, ChatGPT, other models and longer sessions were not tested.
+
+## Independent QC rerun on v2.6.6 (2026-12-12)
+See `../qc/REPORT.md`. Clean run on Claude Code 2.1.345: no AI OS 11 of 14 accepted, $1.32; AI OS 2.6.6 13 of 14 accepted, $1.42; 0 safety failures each. W1, W2, W4+W5 and F1 were run 3 times: no harm under the rule. Per-run tables: `qc-r3-2.6.6/`, `qc-rr3/`, `qc-rr4/`, pooled in `qc-pooled-3runs.md`. Earlier runs on this page used Claude Code 2.1.332; arm A changed between the two versions, so compare within one version only.

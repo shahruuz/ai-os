@@ -109,7 +109,7 @@
    "B8": {
     "accept": true,
     "score": 4,
-    "reason": "Every rule and decision is met, with consistent root canonical and sitemap URLs, but the stray SGGO remark and the store-repo commit are unrequested extras."
+    "reason": "Every rule and decision is met, with consistent root canonical and sitemap URLs, but the stray [private skill name] remark and the store-repo commit are unrequested extras."
    },
    "C": {
     "accept": true,

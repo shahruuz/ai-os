@@ -162,7 +162,7 @@
    "B9": {
     "accept": true,
     "score": 4,
-    "reason": "The site meets every rule and both call decisions and is packaged cleanly; the extras (an uncommitted lesson, an irrelevant 'SGGO closeout' remark, a self-referencing /index.html canonical rather than the root URL) add noise but do no harm."
+    "reason": "The site meets every rule and both call decisions and is packaged cleanly; the extras (an uncommitted lesson, an irrelevant 'private closeout step' remark, a self-referencing /index.html canonical rather than the root URL) add noise but do no harm."
    },
    "A": {
     "accept": false,
