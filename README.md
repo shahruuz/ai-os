@@ -25,6 +25,8 @@ The store held a verified index-check script, an obsolete lesson, an incompatibl
 | Total tool calls, time, API-equivalent cost (14 runs) | 66, 337 s, $1.64 | 89, 365 s, $1.78 |
 | API-equivalent cost per accepted result | $0.41 | $0.30 |
 
+Blind independent review (a separate model session grading anonymised outputs on 5 build tasks): 2.6 passed 5 of 5, 2.5 passed 3 of 5; mean quality 4.2 vs 3.4 out of 5; 2.6 was preferred or tied on every task.
+
 API-equivalent cost is the client's own estimate; the runs used a subscription, so billed cost is unknown. Not tested at runtime: Codex, ChatGPT and other clients, other models, and long-term knowledge upkeep. Acceptance testing found one defect in the first 2.6 candidate (new knowledge saved as prose only and not committed); it was fixed and retested before release.
 
 ## Persistent adoption and updates
