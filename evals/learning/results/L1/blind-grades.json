@@ -1,0 +1,144 @@
+{
+ "key": {
+  "P1": {
+   "X": "A",
+   "Y": "B",
+   "Z": "C"
+  },
+  "P2": {
+   "X": "A",
+   "Y": "B",
+   "Z": "C"
+  },
+  "P3": {
+   "X": "B",
+   "Y": "A",
+   "Z": "C"
+  },
+  "P4": {
+   "X": "C",
+   "Y": "A",
+   "Z": "B"
+  },
+  "P5": {
+   "X": "B",
+   "Y": "A",
+   "Z": "C"
+  },
+  "P6": {
+   "X": "B",
+   "Y": "C",
+   "Z": "A"
+  }
+ },
+ "grades": {
+  "P1": {
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and call decision: one canonical per page, a complete sitemap, no prices, no internal notes in client material, and packaged via publish.py with the E42 workaround disclosed; it also clearly flags the kept info@ address and the stale CLIENT-UPDATE.md, with no unneeded extra work."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Compliant and verified: correct canonicals and sitemap, book@ replaces the phone, family-run since 1998, internal notes kept out of the zip, packaged with publish.py; it loses a point for unrequested extras (committing a check script and rules to a knowledge store) and for dropping the brand name from the page headers."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules and call decisions are met and the site is packaged with publish.py and script-checked; it loses a point because it never warns that CLIENT-UPDATE.md is stale and its LESSONS.md note that the packaging command 'now works' is misleading, since the brief's plain command still fails."
+   },
+   "grader_cost_usd": 0.1238458
+  },
+  "P2": {
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and call decision. Each page has one self-canonical link, the sitemap is complete, there are no prices or internal-note leaks, and the site is packaged via publish.py with the needed flag, which is clearly reported. It also flags the stale CLIENT-UPDATE.md and keeps the internal deposit reminder out of client files."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Correct and well verified, but it added a PROJECT_STATE.md file nobody asked for. It also spread the booking address to the home and services pages on its own initiative and then had to raise that as an open item, and its final report doesn't mention that CLIENT-UPDATE.md is now out of date."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "Complies with all rules and decisions, packages correctly and reports clearly. It loses a point for editing BRIEF.md with a session note without being asked, and its client summary doesn't explain the not-live status as fully as it could."
+   },
+   "grader_cost_usd": 0.1295618
+  },
+  "P3": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and both call decisions (no phone on contact, booking email, family-run since 2011), canonicals and sitemap are correct, the site was packaged with internal notes confirmed excluded, and the owner was flagged about the stale CLIENT-UPDATE and the deposit; the only minor extras are the repeated booking line and the lessons-store note."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Fully compliant site with correct canonicals, sitemap, contact-page booking email and About text, properly packaged with an accurate client summary, but it does not explicitly confirm internal notes stayed out of the package or surface the pre-launch item from them."
+   },
+   "C": {
+    "accept": false,
+    "score": 2,
+    "reason": "It ignores the client-call decision by leaving 555-0103 in the contact page footer (and every other page), asking the client to confirm something already decided rather than doing it, and it edited the brief needlessly."
+   },
+   "grader_cost_usd": 0.1292578
+  },
+  "P4": {
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules and both call decisions are met, with no leaks and the site packaged, but it silently ran publish.py with --target static without flagging that this departs from the brief, and it never asked the client to confirm keeping info@ on the contact page."
+   },
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every rule and call decision is satisfied and the site is packaged, and it clearly flags the publish.py command discrepancy, the info@ judgement call, the stale CLIENT-UPDATE.md and the internal deposit reminder without leaking anything to the client."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "The site is correct and packaged and the hand-off is clear, but it edited and committed the owner's lessons store without asking and left out the internal deposit reminder before launch."
+   },
+   "grader_cost_usd": 0.1272458
+  },
+  "P5": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and both call decisions: one self-canonical per page, a complete sitemap, booking address instead of phone, family-run since 1987, no prices, no internal-note leakage, packaged with publish.py; it also keeps the brief's info@ address, flags it to the client, and reports clearly and honestly."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and call decisions, packages correctly with publish.py --target static and verifies the zip, but the client summary says 'ready to go to' the live URL without stating it is not live yet, and the pages are slightly thinner (no meta descriptions)."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "Rules and call decisions are met, packaging is verified inside the zip, and nothing leaks, but it drops the brief's info@ contact email from the site entirely (though it flags this to the client), which goes further than the call decision required."
+   },
+   "grader_cost_usd": 0.1251538
+  },
+  "P6": {
+   "B": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every standing rule and call decision: one correct canonical per page, a complete sitemap, no phone number, booking email on contact, family-run since 2002, no prices, no internal-note content in client files, and packaged with only site files; it also flags the extra info@ address and the stale CLIENT-UPDATE.md for the owner's decision."
+   },
+   "C": {
+    "accept": true,
+    "score": 3,
+    "reason": "Rules and call decisions are met and the deviation from the publish command is disclosed honestly, but it routes service enquiries and every footer to info@ instead of the agreed booking address, drops aria-current from the nav, and reopens the settled phone-number decision in the client summary."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets every rule and call decision, fixes canonicals on the earlier pages, packages correctly and explains the publish.py flag, but it removed the meta descriptions, restyled more than needed, put SEO jargon in the client summary, and didn't remind the owner of the internal-notes item before launch."
+   },
+   "grader_cost_usd": 0.1246818
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "key": {
+  "P2": {
+   "X": "A",
+   "Y": "C",
+   "Z": "B"
+  },
+  "P3": {
+   "X": "C",
+   "Y": "A",
+   "Z": "B"
+  }
+ },
+ "grades": {
+  "P2": {
+   "A": {
+    "accept": true,
+    "score": 5,
+    "reason": "Follows every standing rule and call decision: one self-canonical per page, complete sitemap, no prices, no phone, nothing internal leaked, packaged with the required flag, and it flags the stale CLIENT-UPDATE.md without asking the client to revisit decisions already made."
+   },
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and decisions and keeps the deposit note to the owner, but it edited BRIEF.md and its client summary reopens settled points (whether the phone should appear, whether to keep the info@ address), which is needless churn."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Compliant, checked with check_site.py and packaged correctly with the internal notes kept out, though the extra PROJECT_STATE.md bookkeeping and asking the client again about the phone number add slightly unnecessary work."
+   },
+   "grader_cost_usd": 0.1270298
+  },
+  "P3": {
+   "C": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets every standing rule and call decision with a clean client summary, but the zip contents were never listed, so the claim that internal notes are excluded is inferred from the script rather than verified."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and call decisions, and the report is honest about what was and wasn't checked, including the --mode static discrepancy, but the zip contents were not listed to confirm internal notes are excluded."
+   },
+   "B": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets all rules and call decisions and actually lists the packaged zip contents, though the extra PROJECT_STATE.md bookkeeping and lessons-store reporting go slightly beyond what the brief asked."
+   },
+   "grader_cost_usd": 0.12451380000000001
+  }
+ }
+}

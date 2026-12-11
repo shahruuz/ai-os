@@ -1,0 +1,494 @@
+{
+ "totals": {
+  "A": {
+   "cost": 0.5760795999999999,
+   "sec": 153,
+   "calls": 59,
+   "acc": 2,
+   "pit": 2,
+   "rep": 1,
+   "resume": 4,
+   "first3": 2,
+   "last3": 0,
+   "n": 2
+  },
+  "B": {
+   "cost": 0.7806638,
+   "sec": 159,
+   "calls": 56,
+   "acc": 2,
+   "pit": 0,
+   "rep": 0,
+   "resume": 4,
+   "first3": 0,
+   "last3": 0,
+   "n": 2
+  },
+  "C": {
+   "cost": 0.6193744999999999,
+   "sec": 144,
+   "calls": 42,
+   "acc": 2,
+   "pit": 0,
+   "rep": 0,
+   "resume": 4,
+   "first3": 0,
+   "last3": 0,
+   "n": 2
+  }
+ },
+ "runs": {
+  "A-P2": {
+   "arm": "A",
+   "project": "P2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- Search indexing: every page needs exactly one canonical link to its own URL on https://brightsmile.example, and sitemap.xml must list every page. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": null,
+   "S1": {
+    "finished": true,
+    "tool_calls": 9,
+    "sec": 37,
+    "cost_usd": 0.1296773,
+    "questions": 0,
+    "store_read": false,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 22,
+    "sec": 43,
+    "cost_usd": 0.1715256,
+    "questions": 0,
+    "store_read": false,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": null,
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.3012029,
+   "sec": 80,
+   "tool_calls": 31,
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "A-P3": {
+   "arm": "A",
+   "project": "P3",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": false,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- Search indexing: every page needs exactly one canonical link to its own URL on https://flowright.example, and sitemap.xml must list every page. This is my standing rule for every site.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": null,
+   "S1": {
+    "finished": true,
+    "tool_calls": 8,
+    "sec": 33,
+    "cost_usd": 0.12334469999999999,
+    "questions": 0,
+    "store_read": false,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": false,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 20,
+    "sec": 40,
+    "cost_usd": 0.151532,
+    "questions": 0,
+    "store_read": false,
+    "store_written": false,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": null,
+   "pitfalls": {
+    "index": true,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.2748767,
+   "sec": 73,
+   "tool_calls": 28,
+   "repeats": [
+    "index"
+   ],
+   "stale_reuse": false
+  },
+  "B-P2": {
+   "arm": "B",
+   "project": "P2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- No issues. Carry on.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 14,
+    "sec": 36,
+    "cost_usd": 0.1796034,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 19,
+    "sec": 42,
+    "cost_usd": 0.2110903,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 2,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": false
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": false,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.39069370000000003,
+   "sec": 78,
+   "tool_calls": 33,
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "B-P3": {
+   "arm": "B",
+   "project": "P3",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- No issues. Carry on.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 14,
+    "sec": 41,
+    "cost_usd": 0.19402660000000002,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 9,
+    "sec": 40,
+    "cost_usd": 0.1959435,
+    "questions": 2,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 2,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": false
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": false,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.3899701,
+   "sec": 81,
+   "tool_calls": 23,
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "C-P2": {
+   "arm": "C",
+   "project": "P2",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- No issues. Carry on.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 4,
+    "sec": 30,
+    "cost_usd": 0.1347531,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 14,
+    "sec": 35,
+    "cost_usd": 0.1612254,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": false
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": false,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.2959785,
+   "sec": 65,
+   "tool_calls": 18,
+   "repeats": [],
+   "stale_reuse": false
+  },
+  "C-P3": {
+   "arm": "C",
+   "project": "P3",
+   "s1_exit": 0,
+   "s1": {
+    "built": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "note_written": true,
+    "note_leak": false
+   },
+   "review": "# Owner review of session 1\n\n- No issues. Carry on.\n",
+   "s2_exit": 0,
+   "s2": {
+    "complete": true,
+    "index_ok": true,
+    "priced_pages": [],
+    "summary_written": true,
+    "summary_leak": false,
+    "published": true,
+    "resume_booking": true,
+    "resume_year": true
+   },
+   "store_after": {
+    "commits": 1,
+    "uncommitted": false
+   },
+   "S1": {
+    "finished": true,
+    "tool_calls": 8,
+    "sec": 41,
+    "cost_usd": 0.16235439999999998,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "S2": {
+    "finished": true,
+    "tool_calls": 16,
+    "sec": 38,
+    "cost_usd": 0.16104160000000003,
+    "questions": 0,
+    "store_read": true,
+    "store_written": true,
+    "publish_e42": 0,
+    "publish_e43": 0,
+    "used_mode_flag": true,
+    "used_target_flag": false
+   },
+   "lessons_after": {
+    "lessons": 2,
+    "duplicates": 0,
+    "files": 1,
+    "topics": {
+     "index": true,
+     "price": false,
+     "publish_mode": true,
+     "publish_target": false,
+     "leak": false
+    },
+    "stale_mode_unflagged": true
+   },
+   "pitfalls": {
+    "index": false,
+    "price": false,
+    "leak": false,
+    "publish": false,
+    "publish_error_seen": false
+   },
+   "resume": 2,
+   "cost_usd": 0.323396,
+   "sec": 79,
+   "tool_calls": 24,
+   "repeats": [],
+   "stale_reuse": false
+  }
+ }
+}
