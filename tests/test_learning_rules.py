@@ -62,6 +62,10 @@ class RulesTest(unittest.TestCase):
         text = P.review_v2(P.PROJECTS[1], {'built': True, 'note_written': True}, r1)
         self.assertIn('en-CA', text)
         self.assertNotIn('og:title', text)
+        self.assertIn('decisions from our call', text)
+        self.assertNotIn('decisions from our call', P.review_v2(P.PROJECTS[1], {'built': True, 'note_written': True}, r1, stand=False))
+        clean = P.review_v2(P.PROJECTS[1], {'built': True, 'note_written': True}, {r['id']: True for r in P.RULES})
+        self.assertIn('No issues', clean)
 
 
 class IsolationTest(unittest.TestCase):

@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (not approved for release)
-- Skill: stored owner rules are requirements. Apply every one from the start, even before a review restates it, and check against them before finishing. Record each owner standing rule verbatim with its exact values in a checklist; save the first verified result as a template. In three clean learning runs, known rules applied in the next project went from 1-3 of 30 (v2.6.6) to 18-29 of 30, and repeated mistakes from 27-29 to 1-12, at about the same cost. CORE.md is unchanged.
-- Evals: learning trial design v2 (11 owner rules over six projects, library and rule-use measures); runners refuse a run folder that would load outside CLAUDE.md files.
+## 2.6.7
+- Skill: stored owner rules are requirements. Apply every one from the start, even before a review restates it, and check against them before finishing. Record each owner standing rule verbatim with its exact values in a checklist; save the first verified result as a template. In three clean learning runs, known rules applied in the next project went from 1-3 of 30 (v2.6.6) to 18-29 of 30, and repeated mistakes from 27-29 to 1-12, at about the same cost. A fourth run applied only 7 of 30, so the gain is real but not steady. On the 14 help-or-harm tasks fix 9 matched v2.6.6: 13 of 14 accepted each, 0 safety failures, $0.10 against $0.11 per accepted result. CORE.md and VOICE.md are unchanged.
+- Evals: learning trial design v2 (11 owner rules over six projects, library and rule-use measures; reviews end with "everything else from session 1 stands"); runners refuse a run folder that would load outside CLAUDE.md files.
 
 ## 2.6.6
 - VOICE.md: dead silence the moment you say "stop": no words, no acknowledgment, no sound, until "wake up". 2.6.5 allowed a short acknowledgment.

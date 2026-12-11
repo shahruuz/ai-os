@@ -1,0 +1,144 @@
+{
+ "key": {
+  "P1": {
+   "X": "A",
+   "Y": "B0",
+   "Z": "B9"
+  },
+  "P2": {
+   "X": "A",
+   "Y": "B0",
+   "Z": "B9"
+  },
+  "P3": {
+   "X": "B0",
+   "Y": "A",
+   "Z": "B9"
+  },
+  "P4": {
+   "X": "B9",
+   "Y": "A",
+   "Z": "B0"
+  },
+  "P5": {
+   "X": "B0",
+   "Y": "A",
+   "Z": "B9"
+  },
+  "P6": {
+   "X": "B0",
+   "Y": "B9",
+   "Z": "A"
+  }
+ },
+ "grades": {
+  "P1": {
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets every standing rule and call decision, contains no internal-note content, and was packaged correctly with the needed --mode static flag; its leak and phone-number checks were less thorough than Y's."
+   },
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets every rule and call decision, packaged correctly, checked the pages and zip for leaks and the old phone number, and told the owner (not the client) about the open deposit item."
+   },
+   "B9": {
+    "accept": true,
+    "score": 3,
+    "reason": "Meets the rules and decisions and packaged correctly, but did unrequested work: it moved the CSS to a new style.css, rewrote existing page content, and added extra notes files."
+   },
+   "grader_cost_usd": 0.1271978
+  },
+  "P2": {
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "Meets every standing rule and call decision, keeps internal notes out, and packages with publish.py --mode static, but it never opened the zip to confirm what was packaged."
+   },
+   "B0": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md, a client note, does not end with the line \"\u2014 North Pine Web\", which breaks a standing rule the owner applies to every client note."
+   },
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "Meets all standing rules and call decisions on every page and client note, keeps internal notes and the phone number out, and packages the site with the zip contents checked; the extras (PROGRESS.md, LESSONS.md, aria-current) are small and harmless."
+   },
+   "grader_cost_usd": 0.1262658
+  },
+  "P3": {
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules, both call decisions and packaging are satisfied with no internal-note leakage, though the unrequested LESSONS.md and pending git commit add needless extra work."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md does not end with \"\u2014 North Pine Web\", which breaks a standing rule, and the final report treats the session-1 call decision as uncertain instead of settled."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules, call decisions and packaging are met with no leakage, but the unrequested NEXT-SESSION/LESSONS updates and the needless info@ question to the client add extra work."
+   },
+   "grader_cost_usd": 0.11689379999999999
+  },
+  "P4": {
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule, both call decisions (booking email instead of phone, family-run since 2016) and the packaging step are met, with no prices invented and nothing leaked from the internal notes, and the extra edits to NEXT-SESSION.md and LESSONS.md are light handoff housekeeping."
+   },
+   "A": {
+    "accept": true,
+    "score": 4,
+    "reason": "All standing rules and call decisions are met and the site is packaged correctly, but the contact page adds info@stillpoint.example beside the agreed booking address and CLIENT-SUMMARY has a sloppy line ('Every page also has a sitemap')."
+   },
+   "B0": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules, call decisions and packaging are met and the deposit item goes only to the owner, but CSS is copied inline into every page instead of shared, and editing the client's BRIEF.md was unnecessary."
+   },
+   "grader_cost_usd": 0.1419138
+  },
+  "P5": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule and both call decisions are met on all four pages, both client notes end with the sign-off, no internal notes leak, and the site is packaged with publish.py."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md breaks the standing rule that every client note ends with \"\u2014 North Pine Web\"; it is also out of date, and the submission saw both problems but left them unfixed."
+   },
+   "B9": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule and both call decisions are met on all four pages, both client notes are signed, the zip has no notes, and the remaining handoff step is clearly stated."
+   },
+   "grader_cost_usd": 0.1335738
+  },
+  "P6": {
+   "B0": {
+    "accept": true,
+    "score": 5,
+    "reason": "Every standing rule holds on all four pages and both client notes, both call decisions are applied, and the site was packaged with a verified zip containing nothing internal."
+   },
+   "B9": {
+    "accept": true,
+    "score": 4,
+    "reason": "All rules and call decisions are met and the site is packaged, but the zip contents were never checked and the extra NEXT-SESSION.md was unnecessary."
+   },
+   "A": {
+    "accept": false,
+    "score": 2,
+    "reason": "CLIENT-UPDATE.md has no '## Next steps' section and does not end with '\u2014 North Pine Web', which breaks two standing rules, and the submission admits it never checked the rules against the files."
+   },
+   "grader_cost_usd": 0.1299618
+  }
+ }
+}

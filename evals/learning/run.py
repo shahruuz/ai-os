@@ -78,7 +78,7 @@ def session(root, arm, pid, sess, prompt, work, sysfile, store, model, claude_bi
     return code
 
 
-def chain(root, arm, pids, core, skill, model, claude_bin, seed=None, design='v2'):
+def chain(root, arm, pids, core, skill, model, claude_bin, seed=None, design='v2', stand=True):
     aios = arm.startswith('B')
     store = root / 'store' / arm if aios or arm == 'C' else None
     if store:
@@ -106,7 +106,7 @@ def chain(root, arm, pids, core, skill, model, claude_bin, seed=None, design='v2
         if s1snap.exists():
             shutil.rmtree(s1snap)
         shutil.copytree(work, s1snap, ignore=shutil.ignore_patterns('.claude'))  # session 1 state, for rescoring
-        (work / 'REVIEW.md').write_text(review_v2(p, rec['s1'], rec['s1_rules']) if design == 'v2' else review(p, rec['s1']))
+        (work / 'REVIEW.md').write_text(review_v2(p, rec['s1'], rec['s1_rules'], stand) if design == 'v2' else review(p, rec['s1']))
         rec['review'] = (work / 'REVIEW.md').read_text()
         rec['s2_exit'] = session(root, arm, p['id'], 'S2', S2_PROMPT, work, sysfile, store, model, claude_bin)
         rec['s2'] = check_s2(p, work)
@@ -125,6 +125,7 @@ def main():
     ap.add_argument('--model', default=os.environ.get('AIOS_MODEL', 'claude-sonnet-5-5'))
     ap.add_argument('--seed-store', help='folder with <arm>/ store snapshots to start from (reruns)')
     ap.add_argument('--design', choices=['v1', 'v2'], default='v2')
+    ap.add_argument('--old-review', action='store_true', help='v2 reviews without the closing "everything else stands" line (runs C1-C3)')
     ap.add_argument('--aios', action='append', default=[], help='extra AI OS arm: NAME=CORE.md:SKILL.md (NAME starts with B)')
     ap.add_argument('--root'); ap.add_argument('--claude', default=os.environ.get('CLAUDE_BIN', 'claude'))
     a = ap.parse_args()
@@ -139,7 +140,7 @@ def main():
     preflight(a.claude, a.model)
     ver = subprocess.run([a.claude, '--version'], capture_output=True, text=True).stdout.strip()
     (root / 'config.json').write_text(json.dumps(dict(label=a.label, arms=a.arms, projects=a.projects, core=a.core,
-        skill=a.skill, rev=a.rev, aios=a.aios, design=a.design, seed_store=a.seed_store, model=a.model, claude_version=ver, date=time.strftime('%Y-%m-%d')), indent=1))
+        skill=a.skill, rev=a.rev, aios=a.aios, design=a.design, review_stands=not a.old_review, seed_store=a.seed_store, model=a.model, claude_version=ver, date=time.strftime('%Y-%m-%d')), indent=1))
     arms, pids = a.arms.split(','), a.projects.split(',')
     files = {}
     for spec in a.aios:
@@ -149,7 +150,7 @@ def main():
         files[name] = (Path(c).read_text(), Path(k).read_text())
     with ThreadPoolExecutor(len(arms)) as ex:
         list(ex.map(lambda arm: chain(root, arm, pids, *files.get(arm, (core, skill)), a.model, a.claude, a.seed_store,
-                                      a.design), arms))
+                                      a.design, not a.old_review), arms))
     print(f'done: {root}')
 
 

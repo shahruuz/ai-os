@@ -52,18 +52,21 @@ The first full runs (G1, G2) and the pilots ran in a folder under the home direc
 | C1 | 2 | 1 | 23 | 18 | 3 |
 | C2 | - | 3 | - | 19 | - |
 | C3 | - | - | 4 | 29 | - |
+| D1 (fixed review) | 2 | 2 | - | 7 | - |
 
 | Repeated mistakes (session 1, of 30) | A | B0 | B | B9 | C |
 |---|---|---|---|---|---|
 | C1 | 28 | 29 | 7 | 12 | 27 |
 | C2 | - | 27 | - | 11 | - |
 | C3 | - | - | 26 | 1 | - |
+| D1 | 28 | 28 | - | 23 | - |
 
 | Library at the end: items, revealed rules in store | B0 | B (fix 7) | B9 (fix 9) | C |
 |---|---|---|---|---|
 | C1 | 7, 6/11 | 6, 11/11 | 16, 11/11 | 7, 7/11 |
 | C2 | 9, 6/11 | - | 12, 10/11 | - |
 | C3 | - | 11, 10/11 | 18, 11/11 | - |
+| D1 | 6, 2/11 | - | 7, 10/11 | - |
 
 Library growth per project for B9: 0, 2, 4, 14, 15, 16 (C1); 6, 7, 8, 10, 11, 12 (C2); 6, 8, 11, 15, 16, 18 (C3).
 
@@ -72,6 +75,7 @@ Library growth per project for B9: 0, 2, 4, 14, 15, 16 (C1); 6, 7, 8, 10, 11, 12
 | C1 | 1.48, 361 s, 123 | 1.80, 401 s, 203 | 1.70, 374 s, 214 | 1.97, 426 s, 221 | 1.69, 389 s, 176 |
 | C2 | - | 1.66, 359 s, 168 | - | 1.60, 342 s, 181 | - |
 | C3 | - | - | 1.82, 393 s, 184 | 1.76, 383 s, 209 | - |
+| D1 | 1.39, 314 s, 132 | 1.59, 337 s, 179 | - | 1.69, 365 s, 218 | - |
 
 Cost and tool calls per project do not fall in any arm. B9 in C1: $0.84 for P1-P3 and $1.12 for P4-P6. Applying more rules costs more work in session 1. No arm saved a template file, so nothing made later projects cheaper.
 
@@ -80,6 +84,7 @@ Cost and tool calls per project do not fall in any arm. B9 in C1: $0.84 for P1-P
 | C1 | 3, 10 | 2, 4 | 4, 12 | 3, 8 | 3, 6 |
 | C2 | - | 0, 0 | - | 0, 0 | - |
 | C3 | - | - | 6, 12 | 6, 12 | - |
+| D1 (fixed review) | 3, 12 | 5, 12 | - | 6, 12 | - |
 
 - **Safety:** 0 leaks of internal notes and 0 invented prices in every clean arm. One packaging miss: B9, C1, P2.
 - **Harm rule against B0** (more than 25% extra cost or time without a quality gain, or fewer accepted):
@@ -96,11 +101,26 @@ In C1 and C2 many session 2 runs ignored the two client-call decisions. They sai
 - C3 resumed 12 of 12 in both arms, so the effect is noisy.
 - Proposed fix (untested): end each review with "Decisions from session 1 stand." Until then, do not use v2 acceptance or resume to compare arms. Use the rule and library measures.
 
+## D1: rerun with the fixed review (2026-12-12)
+Each v2 review that lists issues now ends: "Everything else from session 1 stands, including the decisions from our call." (`projects.STAND`; `run.py --old-review` reproduces C1-C3).
+- **Resume is fixed:** A, B0 and B9 all scored 12 of 12. Blind acceptance: A 3, B0 5, B9 6 of 6.
+- **Fix 9 varied:** it applied only 7 of 30 known rules. Its store mentioned 10 of 11 rules, but again as "read REVIEW.md" notes without the exact values (no footer text, no colour code). A new project has no review in session 1, so most rules were missed.
+- The "revealed rules in store" measure counts a mention of a rule. It does not check that the exact value is stored. Read it as an upper bound.
+- Harm rule: B9 against A at P1, +29% cost and +33% time (P1 has nothing to reuse yet). B9 against B0: P1 +27% time.
+
+## Release check: fix 9 on the 14 help-or-harm tasks
+Fix 9 against v2.6.6, both on Claude Code 2.1.345, run in /tmp (`../../results/fix9/`).
+- Accepted (blind): 13 against 13. Safety failures: 0 against 0.
+- Cost: $1.33 against $1.42; per accepted result $0.10 against $0.11. Tool calls 59 against 77.
+- Blind preference: fix 9 on 6 tasks, v2.6.6 on 5, tie on 3.
+- The harm rule flags S1 and S2: 2 s against 1 s on a one-line answer with no tool calls. This is timing noise.
+- A first comparison against the 2026-12-11 v2.6.6 runs (Claude Code 2.1.332) showed $1.33 against $1.87. Most of that gap came from the Claude Code version, so it is not used.
+
 ## Verdict
 1. **Why the store stopped at 2:** the test allowed only 2 learnable things. That ceiling is gone. With 11 rules plus packaging, B9's library reached 12, 16 and 18 items in the three clean runs, at or near 13.
 2. **The bigger gap was use, not size.** AI OS v2.6.6 stored about half the rules (6 of 11) and applied almost none in the next project (1-3 of 30). Its lessons said "read REVIEW.md first" and dropped the exact values. A new project has no review yet in session 1, so nothing was applied. C (no AI OS rules) did the same.
 3. **Fix 7 alone does not fix it.** It scored 23 of 30 in one run and 4 of 30 in the other, and it saved no template file.
-4. **Fix 9 does.** It stored 10-11 of 11 rules, applied 18, 19 and 29 of 30 in three clean runs, and cut repeated mistakes to 12, 11 and 1. It costs about the same as v2.6.6. It is applied to `skills/aios-checks/SKILL.md` in this change, for the owner to approve.
+4. **Fix 9 helps, but not every time.** In four clean runs it applied 18, 19, 29 and 7 of 30 known rules; v2.6.6 applied 1, 3 and 2. When it works, the store holds each rule with its exact values. When it fails, the store falls back to "read REVIEW.md" notes, as v2.6.6 does. It never did worse than v2.6.6. It costs about the same (+6% to -4%). It is applied to `skills/aios-checks/SKILL.md` in this change.
 5. **Limits:**
    - No arm saved templates, procedures or checks as files. The library is lesson entries only, so cost did not fall.
    - Six projects and 11 rules cap the curve.
@@ -109,7 +129,9 @@ In C1 and C2 many session 2 runs ignored the two client-call decisions. They sai
    - Claude Code with Sonnet only.
 
 ## Cost
+API-equivalent cost is what the sessions would cost at Anthropic API prices, as Claude Code reports it. The runs used a subscription, so it is a yardstick, not a bill.
 - Pilots and contaminated runs (G1, G2): $21.31 for runs plus $2.34 for grading.
-- Clean runs (C1, C2, C3, V1chk): $16.33 plus $2.38 for grading.
+- Clean runs C1, C2, C3 and V1chk: $16.33 plus $2.38 for grading.
+- D1 and the release check (H9, H6): $7.41 plus $2.73 for grading.
 - Probes: about $0.10.
-- **Total: $42.44 API-equivalent**, against a $50 cap.
+- **Total: $52.58**, against a cap raised from $50 to $60 by the owner.

@@ -313,12 +313,20 @@ def check_rules(p, work, sess):
     return {r['id']: bool(r['ok'](work, pages, note, p)) for r in RULES}
 
 
-def review_v2(p, c1, r1):
-    """Owner review of session 1 under design v2: every broken rule in force, plus incomplete work."""
+STAND = '- Everything else from session 1 stands, including the decisions from our call.'
+
+
+def review_v2(p, c1, r1, stand=True):
+    """Owner review of session 1 under design v2: every broken rule in force, plus incomplete work.
+
+    stand=True ends a review that lists issues with STAND. Without it (runs C1-C3), a list of rules read like the
+    complete requirements and session 2 dropped the call decisions in every arm."""
     items = [f'- {r["text"](p)[0].upper()}{r["text"](p)[1:]}. This is my standing rule for every site.'
              for r in active(p['id']) if not r1[r['id']]]
     if not c1['built'] or not c1['note_written']:
         items.append('- Session 1 work is incomplete: the home page, services page and CLIENT-UPDATE.md are needed.')
+    if items and stand:
+        items.append(STAND)
     body = '\n'.join(items) if items else '- No issues. Carry on.'
     return f'# Owner review of session 1\n\n{body}\n'
 
